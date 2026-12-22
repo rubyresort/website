@@ -1,0 +1,6 @@
+{
+  "name": "Ruby Resort",
+  "description": "Ruby Resort in Benighat Rorang — Opening Soon! Fresh Nepali food at the best price with warm service and interactive dining menu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
