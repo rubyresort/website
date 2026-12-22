@@ -1,3 +1,10 @@
+import heroRubyResortImg from '../assets/images/hero_ruby_resort_1797841070058.jpg';
+import coffeeHimalayanBarImg from '../assets/images/coffee_himalayan_bar_1797844272851.jpg';
+import foodNepaliThaliImg from '../assets/images/food_nepali_thali_1797841070430.jpg';
+import foodMomoPlatterImg from '../assets/images/food_momo_platter_1797841070407.jpg';
+import foodTandoorSekuwaImg from '../assets/images/food_tandoor_sekuwa_1797841071483.jpg';
+import foodBiryaniCurryImg from '../assets/images/food_biryani_curry_1797841072801.jpg';
+
 export type MenuCategory =
   | 'Best'
   | 'Coffee Bar'
@@ -36,9 +43,9 @@ export const RESORT_INFO = {
   email: 'info.rubyresort@gmail.com',
   hours: '6:00 AM – 12:00 PM Daily',
   coffeeHours: '24 Hours Daily',
-  heroImage: '/src/assets/images/hero_ruby_resort_1797841070058.jpg',
+  heroImage: heroRubyResortImg,
   heroImageAlt: 'Ruby Resort wooden dining terrace overlooking green hills and river valley in Benighat Rorang at golden hour',
-  coffeeImage: '/src/assets/images/coffee_himalayan_bar_1797844272851.jpg',
+  coffeeImage: coffeeHimalayanBarImg,
   coffeeImageAlt: 'Freshly poured cappuccino with latte art beside an iced latte and espresso overlooking misty green hills in Nepal',
   googleMapsReviewUrl: 'https://maps.app.goo.gl/Bqc3K5fyGn9qL38cA',
   socials: {
@@ -106,7 +113,7 @@ export const MENU_ITEMS: MenuItem[] = [
     serving: 'Full platter · Free refills',
     signature: true,
     valuePick: true,
-    image: '/src/assets/images/food_nepali_thali_1797841070430.jpg',
+    image: foodNepaliThaliImg,
     imageAlt: 'Authentic Nepali Thakali Dal Bhat Khana Set served on a brushed brass platter with rice, dal, chicken curry, saag, and pickle',
   },
   {
@@ -122,7 +129,7 @@ export const MENU_ITEMS: MenuItem[] = [
     serving: '10 pieces',
     signature: true,
     valuePick: true,
-    image: '/src/assets/images/food_momo_platter_1797841070407.jpg',
+    image: foodMomoPlatterImg,
     imageAlt: 'Steaming plate of handmade Nepali momo dumplings served with roasted tomato-sesame achar',
   },
   {
@@ -137,7 +144,7 @@ export const MENU_ITEMS: MenuItem[] = [
     prepTime: '18 min',
     serving: '250g skewer platter',
     signature: true,
-    image: '/src/assets/images/food_tandoor_sekuwa_1797841071483.jpg',
+    image: foodTandoorSekuwaImg,
     imageAlt: 'Sizzling charcoal-grilled Nepali chicken sekuwa skewers with charred peppers, onions, chiura, and lime wedges',
   },
   {
@@ -152,7 +159,7 @@ export const MENU_ITEMS: MenuItem[] = [
     prepTime: '20 min',
     serving: 'Generous handi for 1–2',
     signature: true,
-    image: '/src/assets/images/food_biryani_curry_1797841072801.jpg',
+    image: foodBiryaniCurryImg,
     imageAlt: 'Aromatic saffron-layered chicken biryani in a hammered copper handi with crispy onions, mint, and cucumber raita',
   },
 
