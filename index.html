@@ -4,19 +4,2855 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ruby Resort — Benighat Rorang | Opening Soon</title>
-    <meta name="description" content="Ruby Resort in Benighat Rorang is opening soon. Explore our best-price Nepali Thali, momos, sekuwa, and biryani menu with warm service." />
+    <meta
+      name="description"
+      content="Ruby Resort in Benighat Rorang is opening soon. Explore our best-price Nepali Thali, momos, sekuwa, biryani, and 24-hour coffee bar with warm service."
+    />
     <meta property="og:title" content="Ruby Resort — Benighat Rorang | Opening Soon" />
-    <meta property="og:description" content="Opening soon! Fresh food at the best price and warm hospitality in Benighat Rorang. Call 010590322." />
+    <meta
+      property="og:description"
+      content="Opening soon! Fresh food at the best price, 24-hour coffee service, and warm hospitality in Benighat Rorang. Call 010590322."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,400;0,700;1,400&family=Merienda:wght@400..700&family=Patua+One&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,400;0,700;1,400&family=Merienda:wght@400..700&family=Patua+One&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --font-brand: "Patua One", Georgia, Cambria, serif;
+        --font-display: "Averia Serif Libre", Georgia, Cambria, serif;
+        --font-sans: "Merienda", cursive, sans-serif;
+
+        --canvas: #faf9f7;
+        --surface: #ffffff;
+        --surface-muted: #f3f1ec;
+        --ink: #1b2420;
+        --ink-muted: #525d57;
+        --ink-subtle: #6f7a74;
+        --line: #e4e1da;
+        --line-strong: #cfc9be;
+        --ruby: #9e1b32;
+        --ruby-hover: #7f1427;
+        --pine: #214034;
+        --amber: #d97706;
+        --blush: #f2c4cb;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--canvas);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        overflow-x: clip;
+        background-color: var(--canvas);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        font-family: var(--font-display);
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select {
+        font-family: inherit;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 80rem;
+        margin: 0 auto;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding-left: 2rem;
+          padding-right: 2rem;
+        }
+      }
+
+      @keyframes opening-flash {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.2;
+        }
+      }
+
+      .animate-opening-flash {
+        display: inline-block;
+        animation: opening-flash 1.15s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .animate-opening-flash {
+          animation: none;
+        }
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ruby);
+        outline-offset: 2px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease,
+          transform 150ms ease;
+      }
+
+      .btn:active {
+        transform: scale(0.99);
+      }
+
+      .btn-ruby {
+        background-color: var(--ruby);
+        color: #ffffff;
+      }
+
+      .btn-ruby:hover {
+        background-color: var(--ruby-hover);
+      }
+
+      .btn-outline {
+        background-color: var(--surface);
+        border-color: var(--line-strong);
+        color: var(--ink);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--ink);
+        background-color: var(--surface-muted);
+      }
+
+      .btn-dark {
+        background-color: var(--ink);
+        color: #ffffff;
+      }
+
+      .btn-dark:hover {
+        background-color: var(--pine);
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background-color: var(--canvas);
+        border-bottom: 1px solid rgba(228, 225, 218, 0.75);
+        transition: background-color 200ms ease, border-color 200ms ease;
+      }
+
+      .site-header.scrolled {
+        background-color: rgba(250, 249, 247, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom-color: var(--line);
+      }
+
+      .header-inner {
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-brand);
+        font-size: 1.5rem;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      @media (min-width: 640px) {
+        .brand-wordmark {
+          font-size: 26px;
+        }
+      }
+
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 2rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      @media (min-width: 768px) {
+        .desktop-nav {
+          display: flex;
+        }
+      }
+
+      .desktop-nav a {
+        position: relative;
+        padding: 0.25rem 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease;
+      }
+
+      .desktop-nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background-color: var(--ruby);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 200ms ease;
+      }
+
+      .desktop-nav a:hover {
+        color: var(--ink);
+      }
+
+      .desktop-nav a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-shrink: 0;
+      }
+
+      .header-cta {
+        display: none;
+        height: 2.5rem;
+        padding: 0 1.25rem;
+      }
+
+      @media (min-width: 640px) {
+        .header-cta {
+          display: inline-flex;
+        }
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-right: -0.5rem;
+        border: none;
+        background: transparent;
+        color: var(--ink);
+        border-radius: 0.375rem;
+        cursor: pointer;
+      }
+
+      .mobile-toggle:hover {
+        background-color: var(--surface-muted);
+      }
+
+      @media (min-width: 768px) {
+        .mobile-toggle {
+          display: none;
+        }
+      }
+
+      .mobile-menu {
+        display: none;
+        border-top: 1px solid var(--line);
+        background-color: var(--surface);
+        padding: 1rem 1.25rem;
+      }
+
+      .mobile-menu.open {
+        display: block;
+      }
+
+      .mobile-menu a.nav-item {
+        display: flex;
+        align-items: center;
+        height: 2.75rem;
+        padding: 0 0.5rem;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .mobile-menu a.nav-item:hover {
+        color: var(--ruby);
+      }
+
+      .mobile-menu-cta {
+        padding-top: 0.75rem;
+        margin-top: 0.5rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .mobile-menu-cta .btn {
+        width: 100%;
+        height: 2.75rem;
+      }
+
+      /* Hero */
+      .hero {
+        padding-top: 2.5rem;
+        padding-bottom: 3rem;
+      }
+
+      @media (min-width: 640px) {
+        .hero {
+          padding-top: 3.5rem;
+          padding-bottom: 4rem;
+        }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        align-items: stretch;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 5fr 7fr;
+          gap: 3rem;
+        }
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .eyebrow {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ruby);
+        margin-bottom: 0.75rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .hero-desc {
+        margin-top: 1.25rem;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--ink-muted);
+        max-width: 36rem;
+      }
+
+      .hero-buttons {
+        margin-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.875rem;
+      }
+
+      .hero-buttons .btn {
+        height: 3rem;
+        padding: 0 1.5rem;
+      }
+
+      .hero-media {
+        min-height: 280px;
+      }
+
+      @media (min-width: 640px) {
+        .hero-media {
+          min-height: 380px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-media {
+          min-height: 440px;
+        }
+      }
+
+      .media-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        background-color: var(--surface-muted);
+        border: 1px solid var(--line);
+      }
+
+      .media-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-fallback {
+        display: none;
+        width: 100%;
+        height: 100%;
+        padding: 2rem;
+        background: linear-gradient(135deg, var(--pine), #284d3f, var(--ink));
+        color: #ffffff;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      .hero-fallback.show {
+        display: flex;
+      }
+
+      .info-strip {
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem 2rem;
+      }
+
+      @media (min-width: 1024px) {
+        .info-strip {
+          margin-top: 3rem;
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .info-label {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--ink-subtle);
+        margin-bottom: 0.25rem;
+      }
+
+      .info-value {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .info-value.pine {
+        color: var(--pine);
+      }
+
+      .info-value.pine:hover,
+      .info-value.link:hover {
+        color: var(--ruby);
+        text-decoration: underline;
+      }
+
+      .info-value.ruby {
+        color: var(--ruby);
+        font-weight: 600;
+      }
+
+      .inline-phone {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+      }
+
+      /* Section Base */
+      .section {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+        border-top: 1px solid var(--line);
+        scroll-margin-top: 4rem;
+      }
+
+      @media (min-width: 640px) {
+        .section {
+          padding-top: 6rem;
+          padding-bottom: 6rem;
+        }
+      }
+
+      .section-title {
+        font-size: clamp(1.85rem, 3vw, 2.35rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        line-height: 1.15;
+      }
+
+      .section-sub {
+        margin-top: 0.75rem;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: var(--ink-muted);
+      }
+
+      /* House Favorites */
+      .favorites-wrap {
+        margin-top: 3rem;
+        margin-bottom: 4rem;
+      }
+
+      .favorites-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .favorites-head h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+
+      .favorites-hours {
+        display: none;
+        font-size: 0.875rem;
+        color: var(--ink-subtle);
+      }
+
+      @media (min-width: 640px) {
+        .favorites-hours {
+          display: inline;
+        }
+      }
+
+      .favorites-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      @media (min-width: 640px) {
+        .favorites-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .favorites-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .fav-card {
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 200ms ease, transform 200ms ease;
+      }
+
+      .fav-card:hover {
+        border-color: var(--line-strong);
+        transform: translateY(-2px);
+      }
+
+      .fav-img-wrap {
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        overflow: hidden;
+        background-color: var(--surface-muted);
+      }
+
+      .fav-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 300ms ease;
+      }
+
+      .fav-card:hover .fav-img-wrap img {
+        transform: scale(1.03);
+      }
+
+      .img-fallback-box {
+        display: none;
+        width: 100%;
+        height: 100%;
+        padding: 1.5rem;
+        background: linear-gradient(135deg, var(--surface-muted), #e8e2d8);
+        color: var(--ink-muted);
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+        gap: 0.5rem;
+        font-family: var(--font-display);
+      }
+
+      .img-fallback-box.show {
+        display: flex;
+      }
+
+      .fav-body {
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.5rem;
+        font-size: 0.72rem;
+        color: var(--ink-subtle);
+        margin-bottom: 0.5rem;
+      }
+
+      .meta-line .veg {
+        color: var(--pine);
+        font-weight: 600;
+      }
+
+      .meta-line .best-pick {
+        color: var(--ruby);
+        font-weight: 600;
+      }
+
+      .fav-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+
+      .fav-desc {
+        margin-top: 0.5rem;
+        font-size: 0.82rem;
+        line-height: 1.6;
+        color: var(--ink-muted);
+      }
+
+      .fav-desc.clamped {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .fav-extra {
+        margin-top: 0.75rem;
+        padding-top: 0.625rem;
+        border-top: 1px solid rgba(228, 225, 218, 0.8);
+        font-size: 0.74rem;
+        color: var(--ink-subtle);
+        display: grid;
+        gap: 0.25rem;
+      }
+
+      .more-btn {
+        margin-top: 0.75rem;
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        background: transparent;
+        border: none;
+        padding: 0.15rem 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--ruby);
+        cursor: pointer;
+      }
+
+      .more-btn:hover {
+        color: var(--ruby-hover);
+      }
+
+      .fav-footer {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .price-lg {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .value-tag {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--ruby);
+      }
+
+      /* Full Menu Controls */
+      .menu-board {
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .controls-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .tabs-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line-strong) transparent;
+      }
+
+      .tabs-row::-webkit-scrollbar {
+        height: 6px;
+      }
+      .tabs-row::-webkit-scrollbar-thumb {
+        background-color: var(--line-strong);
+        border-radius: 999px;
+      }
+
+      @media (min-width: 640px) {
+        .tabs-row {
+          flex-wrap: wrap;
+          overflow: visible;
+          padding-bottom: 0;
+        }
+      }
+
+      .tab-btn {
+        height: 2.5rem;
+        padding: 0 1rem;
+        border-radius: 0.375rem;
+        border: none;
+        background-color: var(--surface-muted);
+        color: var(--ink-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .tab-btn:hover {
+        color: var(--ink);
+        background-color: #e8e4dc;
+      }
+
+      .tab-btn.active {
+        background-color: var(--ink);
+        color: #ffffff;
+      }
+
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .search-wrap {
+        position: relative;
+        flex: 1 1 200px;
+        max-width: 16rem;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--ink-subtle);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        height: 2.5rem;
+        padding: 0 2rem 0 2.25rem;
+        border-radius: 0.375rem;
+        border: 1px solid var(--line);
+        background-color: var(--surface);
+        font-size: 0.85rem;
+        color: var(--ink);
+      }
+
+      .search-input::placeholder {
+        color: var(--ink-subtle);
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--ruby);
+      }
+
+      .search-clear {
+        position: absolute;
+        right: 0.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: var(--ink-subtle);
+        cursor: pointer;
+        padding: 0.2rem;
+        display: none;
+      }
+
+      .search-clear.show {
+        display: inline-flex;
+      }
+
+      .veg-btn {
+        height: 2.5rem;
+        padding: 0 1rem;
+        border-radius: 0.375rem;
+        border: 1px solid var(--line);
+        background-color: var(--surface);
+        color: var(--ink-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 150ms ease;
+      }
+
+      .veg-btn:hover {
+        color: var(--ink);
+        border-color: var(--line-strong);
+      }
+
+      .veg-btn.active {
+        background-color: var(--pine);
+        border-color: var(--pine);
+        color: #ffffff;
+      }
+
+      .sort-select {
+        height: 2.5rem;
+        padding: 0 0.75rem;
+        border-radius: 0.375rem;
+        border: 1px solid var(--line);
+        background-color: var(--surface);
+        color: var(--ink);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .sort-select:focus {
+        outline: none;
+        border-color: var(--ruby);
+      }
+
+      .status-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: var(--ink-subtle);
+        margin-bottom: 1.5rem;
+      }
+
+      .reset-link {
+        border: none;
+        background: transparent;
+        color: var(--ruby);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .reset-link:hover {
+        text-decoration: underline;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        border-top: 1px solid var(--line);
+      }
+
+      @media (min-width: 768px) {
+        .menu-grid {
+          grid-template-columns: repeat(2, 1fr);
+          column-gap: 2.5rem;
+        }
+      }
+
+      .menu-row {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .menu-row-main {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .menu-row-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+
+      .menu-row-desc {
+        margin-top: 0.375rem;
+        font-size: 0.84rem;
+        line-height: 1.6;
+        color: var(--ink-muted);
+      }
+
+      .menu-row-foot {
+        margin-top: 0.625rem;
+        font-size: 0.72rem;
+        color: var(--ink-subtle);
+      }
+
+      .menu-row-price {
+        flex-shrink: 0;
+        padding-top: 0.125rem;
+        text-align: right;
+      }
+
+      .empty-box {
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        padding: 4rem 1.5rem;
+        text-align: center;
+      }
+
+      .empty-box h4 {
+        margin-top: 0.75rem;
+        font-size: 1.25rem;
+      }
+
+      .empty-box p {
+        margin: 0.5rem auto 1.25rem;
+        max-width: 28rem;
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+      }
+
+      .menu-note {
+        margin-top: 2rem;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--ink-subtle);
+      }
+
+      .menu-note a {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .menu-note a:hover {
+        color: var(--ruby);
+      }
+
+      /* 24-Hour Coffee Bar Spotlight */
+      .coffee-section {
+        background-color: var(--pine);
+        color: #ffffff;
+        border-top: 1px solid var(--pine);
+      }
+
+      .coffee-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        align-items: stretch;
+      }
+
+      @media (min-width: 1024px) {
+        .coffee-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 3.5rem;
+        }
+      }
+
+      .coffee-media {
+        min-height: 280px;
+      }
+
+      @media (min-width: 640px) {
+        .coffee-media {
+          min-height: 380px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .coffee-media {
+          min-height: 460px;
+        }
+      }
+
+      .coffee-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        background-color: var(--ink);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .coffee-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .coffee-scrim {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 7rem;
+        padding: 1.5rem;
+        display: flex;
+        align-items: flex-end;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.25), transparent);
+        pointer-events: none;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .coffee-fallback {
+        display: none;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #2d4a3e, var(--pine), var(--ink));
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .coffee-fallback.show {
+        display: flex;
+      }
+
+      .coffee-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .coffee-eyebrow {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--blush);
+        margin-bottom: 0.5rem;
+      }
+
+      .coffee-title {
+        font-size: clamp(1.85rem, 3vw, 2.35rem);
+        font-weight: 700;
+        line-height: 1.15;
+        color: #ffffff;
+      }
+
+      .coffee-desc {
+        margin-top: 0.75rem;
+        font-size: 0.92rem;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.78);
+        max-width: 36rem;
+      }
+
+      .coffee-list {
+        margin-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .coffee-item {
+        padding: 0.875rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .coffee-item h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .coffee-item p {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.62);
+        margin-top: 0.125rem;
+      }
+
+      .coffee-price {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+
+      .coffee-cta-row {
+        margin-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .coffee-cta-row .btn {
+        height: 2.75rem;
+        padding: 0 1.5rem;
+      }
+
+      .coffee-starting {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.68);
+      }
+
+      /* Highlights & Google Review */
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .pillars-grid {
+          grid-template-columns: 4fr 8fr;
+        }
+      }
+
+      .pillars-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .pillars-list {
+          grid-template-columns: repeat(2, 1fr);
+          column-gap: 2.5rem;
+        }
+      }
+
+      .pillar {
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line-strong);
+      }
+
+      .pillar-num {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--ruby);
+        margin-bottom: 0.5rem;
+      }
+
+      .pillar h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .pillar p {
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        line-height: 1.65;
+        color: var(--ink-muted);
+      }
+
+      .notes-wrap {
+        margin-top: 5rem;
+        padding-top: 3.5rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .notes-head {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+      }
+
+      @media (min-width: 640px) {
+        .notes-head {
+          flex-direction: row;
+          align-items: baseline;
+          justify-content: space-between;
+        }
+      }
+
+      .notes-head h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .notes-head span {
+        font-size: 0.85rem;
+        color: var(--ink-subtle);
+      }
+
+      .notes-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      @media (min-width: 768px) {
+        .notes-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .note-card {
+        margin: 0;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .note-card p {
+        font-size: 0.85rem;
+        line-height: 1.65;
+        color: var(--ink);
+      }
+
+      .note-card footer {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .note-author {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .note-ctx {
+        font-size: 0.72rem;
+        color: var(--ink-subtle);
+        margin-top: 0.15rem;
+      }
+
+      .review-card {
+        margin-top: 2.5rem;
+        padding: 1.75rem;
+        border-radius: 0.75rem;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .review-card {
+          padding: 2.25rem;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .review-card {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .review-stars-row {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        margin-bottom: 0.625rem;
+      }
+
+      .stars {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.15rem;
+        color: var(--amber);
+      }
+
+      .review-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--ink-subtle);
+      }
+
+      .review-card h3 {
+        font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+        font-weight: 700;
+      }
+
+      .review-card p {
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        line-height: 1.65;
+        color: var(--ink-muted);
+        max-width: 36rem;
+      }
+
+      .review-card .btn {
+        height: 3rem;
+        padding: 0 1.5rem;
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: var(--ink);
+        color: #ffffff;
+        scroll-margin-top: 4rem;
+      }
+
+      .footer-inner {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          padding-top: 5rem;
+          padding-bottom: 5rem;
+        }
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      @media (min-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 5fr 4fr 3fr;
+        }
+      }
+
+      .footer-brand {
+        font-family: var(--font-brand);
+        font-size: 2rem;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: #ffffff;
+      }
+
+      @media (min-width: 640px) {
+        .footer-brand {
+          font-size: 2.25rem;
+        }
+      }
+
+      .footer-tagline {
+        margin-top: 0.75rem;
+        font-size: 0.85rem;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.75);
+        max-width: 24rem;
+      }
+
+      .footer-phone-wrap {
+        margin-top: 1.5rem;
+      }
+
+      .footer-phone-wrap .btn {
+        height: 2.5rem;
+        padding: 0 1rem;
+      }
+
+      .socials-row {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .social-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: 2.25rem;
+        padding: 0 0.875rem;
+        border-radius: 0.375rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.86);
+        transition: all 150ms ease;
+      }
+
+      .social-btn:hover {
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.55);
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .footer-col-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 1rem;
+        font-family: var(--font-sans);
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 0.75rem;
+        font-size: 0.84rem;
+        color: rgba(255, 255, 255, 0.76);
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.625rem;
+      }
+
+      .contact-item svg {
+        flex-shrink: 0;
+        margin-top: 0.15rem;
+        opacity: 0.55;
+      }
+
+      .contact-item a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .explore-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.625rem;
+        font-size: 0.84rem;
+        color: rgba(255, 255, 255, 0.76);
+      }
+
+      .explore-list a:hover {
+        color: #ffffff;
+      }
+    </style>
   </head>
   <body>
-    <noscript>Please enable JavaScript to view the Ruby Resort website.</noscript>
-    <div id="root"></div>
-    <script type="module" src="./src/main.tsx"></script>
+    <div id="top">
+      <!-- Header -->
+      <header class="site-header" id="site-header">
+        <div class="container header-inner">
+          <a href="#top" class="brand-wordmark">Ruby Resort</a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="#menu">Menu</a>
+            <a href="#coffee">Coffee</a>
+            <a href="#why-us">Why Us</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
+          <div class="header-actions">
+            <a href="tel:010590322" class="btn btn-ruby header-cta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Call Now</span>
+            </a>
+
+            <button
+              type="button"
+              id="mobile-toggle"
+              class="mobile-toggle"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+            >
+              <svg id="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg id="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu">
+          <a href="#menu" class="nav-item">Menu</a>
+          <a href="#coffee" class="nav-item">Coffee</a>
+          <a href="#why-us" class="nav-item">Why Us</a>
+          <a href="#contact" class="nav-item">Contact</a>
+          <div class="mobile-menu-cta">
+            <a href="tel:010590322" class="btn btn-ruby">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Call 010590322</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- Hero Section -->
+        <section class="container hero">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">
+                <span class="animate-opening-flash" style="font-weight: 700;">Opening Soon</span>
+                · Benighat Rorang
+              </p>
+              <h1 class="hero-title">
+                Best-price food and warm service by the Highway
+              </h1>
+              <p class="hero-desc">
+                Ruby Resort is opening soon along the Prithvi Highway with freshly cooked Nepali Thali, steaming momos, sizzling sekuwa, and 24-hour coffee service.
+              </p>
+              <div class="hero-buttons">
+                <a href="#menu" class="btn btn-ruby">Explore Food Menu</a>
+                <a href="#coffee" class="btn btn-outline">24-Hr Coffee Bar</a>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <div class="media-frame">
+                <img
+                  src="./src/assets/images/hero_ruby_resort_1797841070058.jpg"
+                  alt="Ruby Resort wooden dining terrace overlooking green hills and river valley in Benighat Rorang at golden hour"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');"
+                />
+                <div class="hero-fallback">
+                  <span style="font-family: var(--font-brand); font-size: 2rem;">Ruby Resort</span>
+                  <span style="font-size: 0.875rem; opacity: 0.78; margin-top: 0.25rem;">Benighat Rorang · Opening Soon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-strip">
+            <div>
+              <span class="info-label">Location</span>
+              <span class="info-value">Benighat Rorang, Dhading</span>
+            </div>
+            <div>
+              <span class="info-label">Coffee Service</span>
+              <a href="#coffee" class="info-value pine">24 Hours Daily</a>
+            </div>
+            <div>
+              <span class="info-label">Status</span>
+              <span class="info-value ruby animate-opening-flash">Opening Soon</span>
+            </div>
+            <div>
+              <span class="info-label">Call Directly</span>
+              <a href="tel:010590322" class="info-value link inline-phone tabular-nums">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9e1b32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>010590322</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="section">
+          <div class="container">
+            <div style="max-width: 42rem;">
+              <p class="eyebrow" style="margin-bottom: 0.5rem;">Kitchen &amp; Dining Menu</p>
+              <h2 class="section-title">Fresh Nepali food at the best price in Benighat Rorang</h2>
+              <p class="section-sub">
+                Every dish is cooked to order with honest portions, fair local pricing, and zero service-charge surprises.
+              </p>
+            </div>
+
+            <!-- House Favorites -->
+            <div class="favorites-wrap">
+              <div class="favorites-head">
+                <h3>House Favorites</h3>
+                <span class="favorites-hours">
+                  Fresh from our kitchen · 6:00 AM – 12:00 PM · Coffee Service 24 Hours
+                </span>
+              </div>
+              <div class="favorites-grid" id="favorites-grid"></div>
+            </div>
+
+            <!-- Full Interactive Menu -->
+            <div class="menu-board">
+              <div class="controls-stack">
+                <div class="tabs-row" role="tablist" aria-label="Filter menu by category" id="category-tabs"></div>
+
+                <div class="filter-bar">
+                  <div class="search-wrap">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input
+                      id="menu-search"
+                      type="search"
+                      class="search-input"
+                      placeholder="Search dishes..."
+                      aria-label="Search menu dishes"
+                    />
+                    <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <button type="button" id="veg-toggle" class="veg-btn" aria-pressed="false">
+                    Veg Only
+                  </button>
+
+                  <select id="sort-select" class="sort-select" aria-label="Sort menu items">
+                    <option value="featured">Recommended</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="status-row">
+                <span id="menu-count" class="tabular-nums"></span>
+                <button type="button" id="reset-filters" class="reset-link" style="display: none;">
+                  Reset filters
+                </button>
+              </div>
+
+              <div id="menu-list-container"></div>
+
+              <p class="menu-note">
+                All prices are in Nepali Rupees (NPR) with complimentary refills on Dal Bhat rice, dal, and saag. For group bus or tour meal inquiries, call
+                <a href="tel:010590322" class="tabular-nums">010590322</a>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 24-Hour Coffee Bar Spotlight -->
+        <section id="coffee" class="section coffee-section">
+          <div class="container">
+            <div class="coffee-grid">
+              <div class="coffee-media">
+                <div class="coffee-frame">
+                  <img
+                    src="./src/assets/images/coffee_himalayan_bar_1797844272851.jpg"
+                    alt="Freshly poured cappuccino with latte art beside an iced latte and espresso overlooking misty green hills in Nepal"
+                    referrerpolicy="no-referrer"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');"
+                  />
+                  <div class="coffee-fallback">
+                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M10 2v2" /><path d="M14 2v2" />
+                      <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+                      <path d="M6 2v2" />
+                    </svg>
+                    <span style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;">24-Hour Coffee Bar</span>
+                  </div>
+                  <div class="coffee-scrim">
+                    Open 24 Hours Daily · Freshly Roasted Nepali Beans
+                  </div>
+                </div>
+              </div>
+
+              <div class="coffee-content">
+                <div>
+                  <p class="coffee-eyebrow">24-Hour Coffee Service</p>
+                  <h2 class="coffee-title">Nepal’s favorite coffees, brewed day &amp; night</h2>
+                  <p class="coffee-desc">
+                    Whether you pass Benighat Rorang at dawn or midnight, our espresso bar pours smooth cappuccinos, iced lattes, classic Himalayan milk coffee, and rich hot chocolate at honest prices.
+                  </p>
+                  <div class="coffee-list" id="coffee-preview-list"></div>
+                </div>
+
+                <div class="coffee-cta-row">
+                  <button type="button" id="explore-coffee-btn" class="btn btn-ruby">
+                    <span id="explore-coffee-label">View All 16 Coffees</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                  <span class="coffee-starting tabular-nums">Starting from Rs. 80 · Hot &amp; Iced</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Why Us & Google Review -->
+        <section id="why-us" class="section">
+          <div class="container">
+            <div class="pillars-grid">
+              <div>
+                <p class="eyebrow" style="margin-bottom: 0.5rem;">Our Promise</p>
+                <h2 class="section-title">Good food, fair prices, and genuine warmth</h2>
+                <p class="section-sub">
+                  Ruby Resort began as a welcoming stop along the Prithvi Highway in Benighat Rorang—built on one simple standard: treat every traveler and local family like a guest at our own table.
+                </p>
+              </div>
+
+              <div class="pillars-list">
+                <div class="pillar">
+                  <span class="pillar-num tabular-nums">01.</span>
+                  <h3>Honest Best-Price Dining</h3>
+                  <p>
+                    Every thali, momo plate, and skewer is priced fairly for both local families and Prithvi Highway travelers—generous portions with zero hidden markups.
+                  </p>
+                </div>
+                <div class="pillar">
+                  <span class="pillar-num tabular-nums">02.</span>
+                  <h3>Cooked Fresh to Order</h3>
+                  <p>
+                    We source seasonal greens, fresh local meats, and Trishuli river fish daily. Nothing sits under heat lamps—your meal hits the pan when you arrive.
+                  </p>
+                </div>
+                <div class="pillar">
+                  <span class="pillar-num tabular-nums">03.</span>
+                  <h3>Fast &amp; Attentive Service</h3>
+                  <p>
+                    Whether you have 25 minutes on a Kathmandu–Pokhara drive or a relaxed family dinner, our team keeps orders swift, warm, and welcoming.
+                  </p>
+                </div>
+                <div class="pillar">
+                  <span class="pillar-num tabular-nums">04.</span>
+                  <h3>Easy Stopover &amp; Parking</h3>
+                  <p>
+                    Spacious free parking, spotless washrooms, and shaded terrace seating right in Benighat Rorang—everything needed for a refreshing break.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="notes-wrap">
+              <div class="notes-head">
+                <h3>Notes from our guests</h3>
+                <span>Families, locals &amp; highway travelers</span>
+              </div>
+
+              <div class="notes-grid">
+                <blockquote class="note-card">
+                  <p>“Excited to see a clean, thoughtfully priced dining spot opening in Benighat Rorang. The Thakali menu and Rs. 170 momos look like an instant highway favorite.”</p>
+                  <footer>
+                    <div class="note-author">Ramesh Adhikari</div>
+                    <div class="note-ctx">Family Traveler · Kathmandu</div>
+                  </footer>
+                </blockquote>
+                <blockquote class="note-card">
+                  <p>“Good prices and warm service are what we always look for on the Prithvi Highway. Can’t wait to try the charcoal sekuwa and evening jhol momo once doors open.”</p>
+                  <footer>
+                    <div class="note-author">Sunita Gurung</div>
+                    <div class="note-ctx">Regular Commuter · Pokhara</div>
+                  </footer>
+                </blockquote>
+                <blockquote class="note-card">
+                  <p>“Having honest Nepali food cooked fresh to order right near Benighat Rorang is going to be our regular stop between Kathmandu and Chitwan.”</p>
+                  <footer>
+                    <div class="note-author">Bikash Shrestha</div>
+                    <div class="note-ctx">Frequent Driver · Bharatpur</div>
+                  </footer>
+                </blockquote>
+              </div>
+
+              <div class="review-card">
+                <div>
+                  <div class="review-stars-row">
+                    <span class="stars" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </span>
+                    <span class="review-label">Google Business Profile · Benighat Rorang</span>
+                  </div>
+                  <h3>Share your rating on Google</h3>
+                  <p>
+                    Your honest feedback helps highway travelers and families discover Ruby Resort for fresh food, 24-hour coffee, and warm service.
+                  </p>
+                </div>
+
+                <div>
+                  <a
+                    href="https://maps.app.goo.gl/Bqc3K5fyGn9qL38cA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-ruby"
+                  >
+                    <span>Rate &amp; Review on Google</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer id="contact" class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-grid">
+            <div>
+              <h2 class="footer-brand">Ruby Resort</h2>
+              <p class="footer-tagline">
+                Freshly prepared Nepali food at the best price, served with warmth along the Prithvi Highway in Benighat Rorang. Opening soon.
+              </p>
+              <div class="footer-phone-wrap">
+                <a href="tel:010590322" class="btn btn-ruby tabular-nums">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span>Landline: 010590322</span>
+                </a>
+              </div>
+
+              <div class="socials-row">
+                <a href="https://www.facebook.com/rubyresortnepal" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Follow Ruby Resort on Facebook">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V11H7.6v3h2.7v8h3.2Z" />
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+
+                <a href="https://www.tiktok.com/@rubyresort" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Follow Ruby Resort on TikTok">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1Z" />
+                  </svg>
+                  <span>TikTok</span>
+                </a>
+
+                <a href="https://www.instagram.com/rubyresortnepal" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Follow Ruby Resort on Instagram">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="footer-col-title">Visit &amp; Contact</h3>
+              <div class="contact-list">
+                <div class="contact-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <div>
+                    <div style="color: #ffffff;">Benighat Rorang, Dhading</div>
+                    <div style="font-size: 0.72rem; opacity: 0.65; margin-top: 0.125rem;">Prithvi Highway · Near Trishuli River</div>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span>Service Hours: 6:00 AM – 12:00 PM Daily</span>
+                </div>
+                <div class="contact-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 2v2" /><path d="M14 2v2" />
+                    <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+                    <path d="M6 2v2" />
+                  </svg>
+                  <span>Coffee Service: 24 Hours Daily</span>
+                </div>
+                <div class="contact-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <a href="mailto:info.rubyresort@gmail.com">info.rubyresort@gmail.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="footer-col-title">Explore</h3>
+              <ul class="explore-list">
+                <li><a href="#menu">Food Menu &amp; Prices</a></li>
+                <li><a href="#coffee">24-Hour Coffee Bar</a></li>
+                <li><a href="#why-us">Why Ruby Resort</a></li>
+                <li><a href="https://maps.app.goo.gl/Bqc3K5fyGn9qL38cA" target="_blank" rel="noopener noreferrer">Review on Google</a></li>
+                <li><a href="#top">Back to Top</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const MENU_CATEGORIES = [
+          'Best',
+          'Coffee Bar',
+          'Nepali Thali',
+          'Momo & Snacks',
+          'Tandoor & Grill',
+          'Curries & Biryani',
+          'Breakfast & Tea',
+          'Beverages',
+        ];
+
+        const BEST_MENU_IDS = [
+          'cappuccino',
+          'himalayan-milk-coffee',
+          'iced-latte',
+          'cold-coffee',
+          'thakali-chicken-set',
+          'veg-dal-bhat',
+          'steamed-chicken-momo',
+          'chicken-chowmein',
+          'charcoal-chicken-sekuwa',
+          'himalayan-chicken-biryani',
+          'sel-roti-tarkari',
+          'milk-masala-chiya',
+        ];
+
+        const FEATURED_COFFEE_IDS = [
+          'cappuccino',
+          'himalayan-milk-coffee',
+          'iced-latte',
+          'hot-americano',
+          'caffe-mocha',
+          'caramel-macchiato',
+        ];
+
+        const MENU_ITEMS = [
+          {
+            id: 'thakali-chicken-set',
+            name: 'Ruby Special Chicken Thakali Set',
+            category: 'Nepali Thali',
+            price: 380,
+            description:
+              'Steamed jeera rice with slow-simmered black lentil dal, local bone-in chicken curry, sautéed mustard saag, gundruk achar, crispy papad, and salad. Complimentary refills on rice, dal & saag.',
+            dietary: 'Non-Veg',
+            spice: 'Medium',
+            prepTime: '15 min',
+            serving: 'Full platter · Free refills',
+            signature: true,
+            valuePick: true,
+            image: './src/assets/images/food_nepali_thali_1797841070430.jpg',
+            imageAlt: 'Authentic Nepali Thakali Dal Bhat Khana Set served on a brushed brass platter',
+          },
+          {
+            id: 'steamed-chicken-momo',
+            name: 'Handmade Steamed Chicken Momo',
+            category: 'Momo & Snacks',
+            price: 170,
+            description:
+              'Ten juicy thin-wrapped dumplings steamed fresh to order with minced chicken, spring onion, and ginger. Served hot with roasted tomato-sesame achar.',
+            dietary: 'Non-Veg',
+            spice: 'Medium',
+            prepTime: '12 min',
+            serving: '10 pieces',
+            signature: true,
+            valuePick: true,
+            image: './src/assets/images/food_momo_platter_1797841070407.jpg',
+            imageAlt: 'Steaming plate of handmade Nepali momo dumplings served with roasted tomato-sesame achar',
+          },
+          {
+            id: 'charcoal-chicken-sekuwa',
+            name: 'Charcoal-Grilled Chicken Sekuwa',
+            category: 'Tandoor & Grill',
+            price: 320,
+            description:
+              'Boneless chicken marinated overnight in mustard oil, timur pepper, and house spices, roasted over live charcoal with charred onion, capsicum, lime, and puffed chiura.',
+            dietary: 'Non-Veg',
+            spice: 'Spicy',
+            prepTime: '18 min',
+            serving: '250g skewer platter',
+            signature: true,
+            image: './src/assets/images/food_tandoor_sekuwa_1797841071483.jpg',
+            imageAlt: 'Sizzling charcoal-grilled Nepali chicken sekuwa skewers',
+          },
+          {
+            id: 'himalayan-chicken-biryani',
+            name: 'Saffron Handi Chicken Biryani',
+            category: 'Curries & Biryani',
+            price: 350,
+            description:
+              'Fragrant long-grain basmati layered with tender spiced chicken, saffron, crispy caramelized onions, fresh mint, and toasted cashews. Served with cool cucumber raita.',
+            dietary: 'Non-Veg',
+            spice: 'Medium',
+            prepTime: '20 min',
+            serving: 'Generous handi for 1–2',
+            signature: true,
+            image: './src/assets/images/food_biryani_curry_1797841072801.jpg',
+            imageAlt: 'Aromatic saffron-layered chicken biryani in a hammered copper handi',
+          },
+          {
+            id: 'veg-dal-bhat',
+            name: 'Classic Veg Dal Bhat Tarkari',
+            category: 'Nepali Thali',
+            price: 240,
+            description:
+              'Comforting everyday highway favorite: steamed rice, spiced lentil dal, seasonal mixed vegetable curry, leafy saag, tomato achar, and papad with unlimited refills.',
+            dietary: 'Veg',
+            spice: 'Mild',
+            prepTime: '10 min',
+            serving: 'Full platter · Free refills',
+            valuePick: true,
+          },
+          {
+            id: 'local-mutton-thali',
+            name: 'Benighat Mutton Khana Set',
+            category: 'Nepali Thali',
+            price: 520,
+            description:
+              'Tender hill-goat curry slow-cooked in whole Nepali spices, paired with brass-platter rice, rich black dal, ghee drizzle, buckwheat or saag side, and homemade pickle.',
+            dietary: 'Non-Veg',
+            spice: 'Medium',
+            prepTime: '18 min',
+            serving: 'Full platter · Free refills',
+          },
+          {
+            id: 'paneer-thali',
+            name: 'Special Paneer Khana Set',
+            category: 'Nepali Thali',
+            price: 330,
+            description:
+              'Fresh cottage cheese simmered in mildly spiced onion-tomato gravy served with rice, yellow dal tadka, seasonal tarkari, saag, curd, and crisp papad.',
+            dietary: 'Veg',
+            spice: 'Mild',
+            prepTime: '15 min',
+            serving: 'Full platter',
+          },
+          {
+            id: 'trishuli-fish-thali',
+            name: 'Local River Fish Khana Set',
+            category: 'Nepali Thali',
+            price: 440,
+            description:
+              'Crispy pan-fried Trishuli river fish paired with traditional gravy, steamed rice, lentil dal, mustard greens, and fresh lime achar.',
+            dietary: 'Non-Veg',
+            spice: 'Medium',
+            prepTime: '20 min',
+            serving: 'Full platter',
+          },
+          {
+            id: 'veg-steamed-momo',
+            name: 'Steamed Veg Momo',
+            category: 'Momo & Snacks',
+            price: 130,
+            description:
+              'Hand-pleated dumplings filled with finely chopped cabbage, carrot, paneer, garlic, and coriander. Served with fiery roasted tomato achar.',
+            dietary: 'Veg',
+            spice: 'Medium',
+            prepTime: '12 min',
+            serving: '10 pieces',
+            valuePick: true,
+          },
+          {
+            id: 'jhol-momo-chicken',
+            name: 'Chicken Jhol Momo',
+            category: 'Momo & Snacks',
+            price: 200,
+            description:
+              'Steamed chicken momos drenched in warm, tangy roasted soybean, sesame, and tomato broth spiced with timur and cilantro.',
+            dietary: 'Non-Veg',
+            spice: 'Spicy',
+            prepTime: '15 min',
+            serving: '10 pieces in broth',
+          },
+          {
+            id: 'chicken-chowmein',
+            name: 'Street-Style Chicken Chowmein',
+            category: 'Momo & Snacks',
+            price: 180,
+            description:
+              'Wok-tossed egg noodles with tender shredded chicken, crunchy cabbage, peppers, spring onion, and savory Nepali-style chili soy sauce.',
+            dietary: 'Non-Veg',
+            spice: 'Medium',
+            prepTime: '12 min',
+            serving: 'Large plate',
+            valuePick: true,
+          },
+          {
+            id: 'veg-chowmein',
+            name: 'Classic Veg Chowmein',
+            category: 'Momo & Snacks',
+            price: 140,
+            description:
+              'High-flame stir-fried noodles packed with crisp seasonal vegetables, toasted garlic, and tangy house sauce.',
+            dietary: 'Veg',
+            spice: 'Mild',
+            prepTime: '10 min',
+            serving: 'Large plate',
+          },
+          {
+            id: 'crispy-aloo-sadheko',
+            name: 'Aalu Sadeko & Chana Mix',
+            category: 'Momo & Snacks',
+            price: 150,
+            description:
+              'Boiled baby potatoes tossed with spiced chickpeas, red onion, green chili, roasted cumin, fresh lemon juice, and hot mustard oil tempering.',
+            dietary: 'Veg',
+            spice: 'Spicy',
+            prepTime: '10 min',
+            serving: 'Sharing bowl',
+          },
+          {
+            id: 'pork-sekuwa',
+            name: 'Smoky Pork Sekuwa',
+            category: 'Tandoor & Grill',
+            price: 340,
+            description:
+              'Charcoal-seared local pork glazed with crushed ginger, garlic, and roasted chili spices. Served with bhuja, salad, and green mint chutney.',
+            dietary: 'Non-Veg',
+            spice: 'Spicy',
+            prepTime: '20 min',
+            serving: '250g platter',
+          },
+          {
+            id: 'paneer-tikka-skewers',
+            name: 'Chargrilled Paneer Tikka',
+            category: 'Tandoor & Grill',
+            price: 290,
+            description:
+              'Soft cottage cheese cubes marinated in hung curd, Kashmiri chili, and carom seeds, blistered over charcoal with onion and bell pepper.',
+            dietary: 'Veg',
+            spice: 'Medium',
+            prepTime: '16 min',
+            serving: '6 skewers',
+          },
+          {
+            id: 'chicken-chilli-dry',
+            name: 'Crispy Chicken Chilli',
+            category: 'Tandoor & Grill',
+            price: 280,
+            description:
+              'Golden battered boneless chicken tossed in wok-seared capsicum, onion, fresh green chilies, and sweet-spicy tomato glaze.',
+            dietary: 'Non-Veg',
+            spice: 'Spicy',
+            prepTime: '15 min',
+            serving: 'Sharing plate',
+          },
+          {
+            id: 'veg-handi-biryani',
+            name: 'Garden Veg Dum Biryani',
+            category: 'Curries & Biryani',
+            price: 260,
+            description:
+              'Long-grain basmati slow-cooked with seasonal vegetables, paneer cubes, saffron milk, mint, and toasted cashews. Paired with cucumber raita.',
+            dietary: 'Veg',
+            spice: 'Mild',
+            prepTime: '18 min',
+            serving: 'Serves 1–2',
+          },
+          {
+            id: 'local-chicken-curry',
+            name: 'Ruby House Chicken Curry',
+            category: 'Curries & Biryani',
+            price: 290,
+            description:
+              'Traditional Nepali-style bone-in chicken simmered gently with fresh tomatoes, ginger-garlic paste, coriander, and whole aromatic spices.',
+            dietary: 'Non-Veg',
+            spice: 'Medium',
+            prepTime: '16 min',
+            serving: 'Bowl (serves 2)',
+          },
+          {
+            id: 'paneer-butter-masala',
+            name: 'Creamy Paneer Butter Masala',
+            category: 'Curries & Biryani',
+            price: 270,
+            description:
+              'Velvety butter-tomato gravy finished with cashew cream, kasuri methi, and soft paneer cubes. Pairs best with warm roti or jeera rice.',
+            dietary: 'Veg',
+            spice: 'Mild',
+            prepTime: '14 min',
+            serving: 'Bowl (serves 2)',
+          },
+          {
+            id: 'tandoori-roti-basket',
+            name: 'Plain Roti / Butter Naan (2 pcs)',
+            category: 'Curries & Biryani',
+            price: 90,
+            description:
+              'Freshly puffed whole-wheat rotis or soft garlic-butter naan straight off the hot griddle.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '8 min',
+            serving: '2 pieces',
+          },
+          {
+            id: 'sel-roti-tarkari',
+            name: 'Morning Puri / Roti Tarkari Set',
+            category: 'Breakfast & Tea',
+            price: 150,
+            description:
+              'Four fluffy golden puris or whole-wheat chapatis served with mildly spiced potato-chana curry and fresh pickled radish.',
+            dietary: 'Veg',
+            spice: 'Mild',
+            prepTime: '10 min',
+            serving: 'Full morning plate',
+            valuePick: true,
+          },
+          {
+            id: 'masala-omelette-toast',
+            name: 'Masala Omelette & Toast Set',
+            category: 'Breakfast & Tea',
+            price: 140,
+            description:
+              'Two farm-fresh eggs whipped with onion, tomato, green chili, and coriander, served alongside buttered toasted bread.',
+            dietary: 'Non-Veg',
+            spice: 'Mild',
+            prepTime: '8 min',
+            serving: '2 eggs + 2 toasts',
+          },
+          {
+            id: 'milk-masala-chiya',
+            name: 'Spiced Milk Chiya',
+            category: 'Breakfast & Tea',
+            price: 40,
+            description:
+              'Brewed fresh with crushed cardamom, ginger, clove, and rich local milk. Our highway travelers’ favorite cup.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '5 min',
+            serving: 'Hot ceramic cup',
+            valuePick: true,
+          },
+          {
+            id: 'fresh-lime-soda',
+            name: 'Fresh Lime Soda (Sweet / Salted)',
+            category: 'Beverages',
+            price: 80,
+            description:
+              'Chilled sparkling soda squeezed with fresh valley limes, mint leaf, and your choice of sweet, salted, or mixed.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '4 min',
+            serving: 'Tall glass',
+          },
+          {
+            id: 'mango-sweet-lassi',
+            name: 'Thick Yogurt Sweet Lassi',
+            category: 'Beverages',
+            price: 130,
+            description:
+              'Whisked creamy local curd chilled with a touch of cardamom and crushed nuts — refreshing after spicy sekuwa or a long drive.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '5 min',
+            serving: 'Tall glass',
+          },
+          {
+            id: 'nepali-black-coffee',
+            name: 'Nepali Black Coffee',
+            category: 'Coffee Bar',
+            price: 80,
+            description:
+              'Clean, freshly brewed Himalayan arabica served piping hot — simple, aromatic, and energizing for early morning or late-night drives.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '4 min',
+            serving: 'Hot mug',
+            valuePick: true,
+          },
+          {
+            id: 'single-espresso',
+            name: 'Single Shot Espresso',
+            category: 'Coffee Bar',
+            price: 90,
+            description:
+              'Concentrated, velvet-crema espresso pulled fresh from roasted Nepali hill beans.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '3 min',
+            serving: 'Single shot (30ml)',
+          },
+          {
+            id: 'double-espresso',
+            name: 'Double Espresso (Doppio)',
+            category: 'Coffee Bar',
+            price: 130,
+            description:
+              'Rich, bold double shot with deep chocolatey notes and thick golden crema.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '3 min',
+            serving: 'Double shot (60ml)',
+          },
+          {
+            id: 'himalayan-milk-coffee',
+            name: 'Himalayan Milk Coffee',
+            category: 'Coffee Bar',
+            price: 110,
+            description:
+              'Classic Nepali-style whipped hot milk coffee topped with gentle froth and a light pinch of cocoa — beloved across every highway stop.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '4 min',
+            serving: 'Hot ceramic cup',
+            valuePick: true,
+          },
+          {
+            id: 'hot-americano',
+            name: 'Hot Americano',
+            category: 'Coffee Bar',
+            price: 120,
+            description:
+              'Double espresso lengthened with hot spring water for a smooth, crisp, full-bodied black coffee.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '4 min',
+            serving: 'Regular cup',
+          },
+          {
+            id: 'iced-americano',
+            name: 'Iced Americano',
+            category: 'Coffee Bar',
+            price: 140,
+            description:
+              'Freshly pulled espresso poured over crystal ice and chilled water — crisp and refreshing on warm valley afternoons.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '4 min',
+            serving: 'Tall chilled glass',
+          },
+          {
+            id: 'cold-coffee',
+            name: 'Classic Cold Coffee',
+            category: 'Coffee Bar',
+            price: 140,
+            description:
+              'Chilled espresso blend whipped creamy with fresh local milk, ice, subtle sweetness, and cocoa dust.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '5 min',
+            serving: 'Tall glass',
+            valuePick: true,
+          },
+          {
+            id: 'cappuccino',
+            name: 'Cappuccino',
+            category: 'Coffee Bar',
+            price: 160,
+            description:
+              'Equal thirds rich espresso, steamed milk, and airy micro-foam poured fresh with classic latte art.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '5 min',
+            serving: 'Stoneware cup',
+            valuePick: true,
+          },
+          {
+            id: 'caffe-latte',
+            name: 'Caffè Latte',
+            category: 'Coffee Bar',
+            price: 170,
+            description:
+              'Smooth double espresso folded into silky steamed milk for a mellow, comforting everyday cup.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '5 min',
+            serving: 'Large cup',
+          },
+          {
+            id: 'flat-white',
+            name: 'Flat White',
+            category: 'Coffee Bar',
+            price: 170,
+            description:
+              'Velvety ristretto-style espresso crowned with thin, glossy micro-foam for a stronger coffee-forward balance.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '5 min',
+            serving: 'Ceramic cup',
+          },
+          {
+            id: 'iced-latte',
+            name: 'Iced Caffè Latte',
+            category: 'Coffee Bar',
+            price: 180,
+            description:
+              'Layered cold fresh milk and ice topped slowly with rich espresso shots — a top favorite in Nepal cafes.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '4 min',
+            serving: 'Tall glass',
+          },
+          {
+            id: 'caffe-mocha',
+            name: 'Caffè Mocha',
+            category: 'Coffee Bar',
+            price: 190,
+            description:
+              'Bold espresso melted into dark cocoa chocolate, finished with velvety steamed milk and chocolate drizzle.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '5 min',
+            serving: 'Large cup',
+          },
+          {
+            id: 'honey-cinnamon-latte',
+            name: 'Honey Cinnamon Latte',
+            category: 'Coffee Bar',
+            price: 190,
+            description:
+              'Steamed milk and fresh espresso sweetened naturally with pure hill honey and warm ground cinnamon.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '5 min',
+            serving: 'Large cup',
+          },
+          {
+            id: 'caramel-macchiato',
+            name: 'Caramel Macchiato',
+            category: 'Coffee Bar',
+            price: 210,
+            description:
+              'Vanilla-kissed steamed milk marked with rich espresso and finished with golden buttery caramel drizzle.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '5 min',
+            serving: 'Large cup',
+          },
+          {
+            id: 'espresso-affogato',
+            name: 'Espresso Affogato',
+            category: 'Coffee Bar',
+            price: 220,
+            description:
+              'A chilled scoop of creamy vanilla ice cream drowned tableside in a piping-hot double shot of espresso.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '5 min',
+            serving: 'Dessert glass',
+          },
+          {
+            id: 'hot-chocolate',
+            name: 'Rich Hot Chocolate',
+            category: 'Coffee Bar',
+            price: 160,
+            description:
+              'Thick, comforting cocoa whisked smoothly into hot frothy milk — ideal for cool Benighat evenings.',
+            dietary: 'Veg',
+            spice: 'None',
+            prepTime: '5 min',
+            serving: 'Hot mug',
+          },
+        ];
+
+        const formatNPR = (n) => 'Rs. ' + Number(n).toLocaleString('en-IN');
+
+        const escapeHtml = (str) =>
+          String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+
+        // State
+        let activeCategory = 'Best';
+        let vegOnly = false;
+        let searchQuery = '';
+        let sortMode = 'featured';
+        const expandedCards = {};
+
+        // Header scroll & mobile menu
+        const siteHeader = document.getElementById('site-header');
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconMenu = document.getElementById('icon-menu');
+        const iconClose = document.getElementById('icon-close');
+
+        const onScroll = () => {
+          siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        const setMobileOpen = (isOpen) => {
+          mobileMenu.classList.toggle('open', isOpen);
+          mobileToggle.setAttribute('aria-expanded', String(isOpen));
+          mobileToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+          iconMenu.style.display = isOpen ? 'none' : 'block';
+          iconClose.style.display = isOpen ? 'block' : 'none';
+        };
+
+        mobileToggle.addEventListener('click', () => {
+          setMobileOpen(!mobileMenu.classList.contains('open'));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setMobileOpen(false));
+        });
+
+        // Render House Favorites
+        const favoritesGrid = document.getElementById('favorites-grid');
+        function renderFavorites() {
+          const favs = MENU_ITEMS.filter((item) => item.signature && item.image);
+          favoritesGrid.innerHTML = favs
+            .map((item) => {
+              const isExpanded = Boolean(expandedCards[item.id]);
+              return `
+                <article class="fav-card">
+                  <div class="fav-img-wrap">
+                    <img
+                      src="${escapeHtml(item.image)}"
+                      alt="${escapeHtml(item.imageAlt || item.name)}"
+                      referrerpolicy="no-referrer"
+                      onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');"
+                    />
+                    <div class="img-fallback-box">
+                      <span>${escapeHtml(item.name)}</span>
+                    </div>
+                  </div>
+                  <div class="fav-body">
+                    <div class="meta-line">
+                      <span>${escapeHtml(item.category)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>${escapeHtml(item.dietary)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>${escapeHtml(item.prepTime)}</span>
+                    </div>
+                    <h4 class="fav-title">${escapeHtml(item.name)}</h4>
+                    <p class="fav-desc ${isExpanded ? '' : 'clamped'}">${escapeHtml(item.description)}</p>
+                    ${
+                      isExpanded
+                        ? `<div class="fav-extra">
+                            ${item.serving ? `<p>Serving: ${escapeHtml(item.serving)}</p>` : ''}
+                            ${item.spice !== 'None' ? `<p>Spice level: ${escapeHtml(item.spice)}</p>` : ''}
+                          </div>`
+                        : ''
+                    }
+                    <button
+                      type="button"
+                      class="more-btn"
+                      data-toggle-id="${escapeHtml(item.id)}"
+                      aria-expanded="${String(isExpanded)}"
+                    >
+                      <span>${isExpanded ? 'Show less' : 'More details'}</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        ${isExpanded ? '<path d="m18 15-6-6-6 6"/>' : '<path d="m6 9 6 6 6-6"/>'}
+                      </svg>
+                    </button>
+                    <div class="fav-footer">
+                      <span class="price-lg tabular-nums">${formatNPR(item.price)}</span>
+                      ${item.valuePick ? '<span class="value-tag">Best value</span>' : ''}
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          favoritesGrid.querySelectorAll('[data-toggle-id]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-toggle-id');
+              expandedCards[id] = !expandedCards[id];
+              renderFavorites();
+            });
+          });
+        }
+
+        // Render Category Tabs
+        const tabsContainer = document.getElementById('category-tabs');
+        function renderTabs() {
+          tabsContainer.innerHTML = MENU_CATEGORIES.map((cat) => {
+            const active = cat === activeCategory;
+            return `<button type="button" role="tab" aria-selected="${String(active)}" class="tab-btn ${active ? 'active' : ''}" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+          }).join('');
+
+          tabsContainer.querySelectorAll('[data-category]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeCategory = btn.getAttribute('data-category');
+              renderTabs();
+              renderMenuList();
+            });
+          });
+        }
+
+        // Render Full Menu List
+        const menuContainer = document.getElementById('menu-list-container');
+        const menuCount = document.getElementById('menu-count');
+        const resetBtn = document.getElementById('reset-filters');
+        const searchInput = document.getElementById('menu-search');
+        const searchClear = document.getElementById('search-clear');
+        const vegBtn = document.getElementById('veg-toggle');
+        const sortSelect = document.getElementById('sort-select');
+
+        function renderMenuList() {
+          const query = searchQuery.trim().toLowerCase();
+          searchClear.classList.toggle('show', searchQuery.length > 0);
+          vegBtn.classList.toggle('active', vegOnly);
+          vegBtn.setAttribute('aria-pressed', String(vegOnly));
+
+          let list = MENU_ITEMS.filter((item) => {
+            if (activeCategory === 'Best') {
+              if (!query && !BEST_MENU_IDS.includes(item.id)) return false;
+            } else if (item.category !== activeCategory) {
+              return false;
+            }
+            if (vegOnly && item.dietary !== 'Veg') return false;
+            if (
+              query &&
+              !item.name.toLowerCase().includes(query) &&
+              !item.description.toLowerCase().includes(query) &&
+              !item.category.toLowerCase().includes(query)
+            ) {
+              return false;
+            }
+            return true;
+          });
+
+          if (sortMode === 'price-asc') {
+            list = [...list].sort((a, b) => a.price - b.price);
+          } else if (sortMode === 'price-desc') {
+            list = [...list].sort((a, b) => b.price - a.price);
+          } else if (activeCategory === 'Best' && !query) {
+            list = [...list].sort(
+              (a, b) => BEST_MENU_IDS.indexOf(a.id) - BEST_MENU_IDS.indexOf(b.id)
+            );
+          } else {
+            list = [...list].sort((a, b) => {
+              const aScore = (a.signature ? 2 : 0) + (a.valuePick ? 1 : 0);
+              const bScore = (b.signature ? 2 : 0) + (b.valuePick ? 1 : 0);
+              return bScore - aScore;
+            });
+          }
+
+          const hasFilters =
+            activeCategory !== 'Best' || vegOnly || query !== '' || sortMode !== 'featured';
+          resetBtn.style.display = hasFilters ? 'inline-block' : 'none';
+
+          let countText = `Showing ${list.length} ${list.length === 1 ? 'dish' : 'dishes'}`;
+          if (activeCategory === 'Best' && !query) {
+            countText += ' · Best picks (Coffee, Food, Snacks & Breakfast)';
+          } else if (activeCategory !== 'Best') {
+            countText += ` in ${activeCategory}`;
+          }
+          if (vegOnly) countText += ' · Vegetarian';
+          menuCount.textContent = countText;
+
+          if (list.length === 0) {
+            menuContainer.innerHTML = `
+              <div class="empty-box">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6f7a74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;" aria-hidden="true">
+                  <path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8" />
+                  <path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7" />
+                  <path d="m2.1 21.8 6.4-6.3" /><path d="m19 5-7 7" />
+                </svg>
+                <h4>No matching dishes found</h4>
+                <p>Try another keyword or clear your filters to browse our full best-price kitchen menu.</p>
+                <button type="button" class="btn btn-dark" id="empty-reset" style="height: 2.5rem; padding: 0 1.25rem;">Show All Dishes</button>
+              </div>
+            `;
+            document.getElementById('empty-reset').addEventListener('click', resetFilters);
+            return;
+          }
+
+          menuContainer.innerHTML = `
+            <div class="menu-grid">
+              ${list
+                .map(
+                  (item) => `
+                  <article class="menu-row">
+                    <div class="menu-row-main">
+                      <div class="meta-line">
+                        <span class="${item.dietary === 'Veg' ? 'veg' : ''}">${escapeHtml(item.dietary)}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>${escapeHtml(item.category)}</span>
+                        ${
+                          item.spice !== 'None'
+                            ? `<span aria-hidden="true">·</span><span>${escapeHtml(item.spice)} spice</span>`
+                            : ''
+                        }
+                        ${
+                          item.valuePick
+                            ? `<span aria-hidden="true">·</span><span class="best-pick">Best Price Pick</span>`
+                            : ''
+                        }
+                      </div>
+                      <h4 class="menu-row-title">${escapeHtml(item.name)}</h4>
+                      <p class="menu-row-desc">${escapeHtml(item.description)}</p>
+                      <div class="menu-row-foot">
+                        ${item.serving ? `${escapeHtml(item.serving)} · ` : ''}Ready in ${escapeHtml(item.prepTime)}
+                      </div>
+                    </div>
+                    <div class="menu-row-price">
+                      <span class="price-lg tabular-nums">${formatNPR(item.price)}</span>
+                    </div>
+                  </article>
+                `
+                )
+                .join('')}
+            </div>
+          `;
+        }
+
+        function resetFilters() {
+          activeCategory = 'Best';
+          vegOnly = false;
+          searchQuery = '';
+          sortMode = 'featured';
+          searchInput.value = '';
+          sortSelect.value = 'featured';
+          renderTabs();
+          renderMenuList();
+        }
+
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          renderMenuList();
+        });
+
+        searchClear.addEventListener('click', () => {
+          searchQuery = '';
+          searchInput.value = '';
+          renderMenuList();
+          searchInput.focus();
+        });
+
+        vegBtn.addEventListener('click', () => {
+          vegOnly = !vegOnly;
+          renderMenuList();
+        });
+
+        sortSelect.addEventListener('change', (e) => {
+          sortMode = e.target.value;
+          renderMenuList();
+        });
+
+        resetBtn.addEventListener('click', resetFilters);
+
+        // Render Coffee Preview
+        const coffeePreviewList = document.getElementById('coffee-preview-list');
+        const totalCoffees = MENU_ITEMS.filter((i) => i.category === 'Coffee Bar').length;
+        document.getElementById('explore-coffee-label').textContent = `View All ${totalCoffees} Coffees`;
+
+        coffeePreviewList.innerHTML = FEATURED_COFFEE_IDS.map((id) =>
+          MENU_ITEMS.find((i) => i.id === id)
+        )
+          .filter(Boolean)
+          .map(
+            (coffee) => `
+              <div class="coffee-item">
+                <div>
+                  <h3>${escapeHtml(coffee.name)}</h3>
+                  <p>${escapeHtml(coffee.serving)} · ${escapeHtml(coffee.prepTime)}</p>
+                </div>
+                <span class="coffee-price tabular-nums">${formatNPR(coffee.price)}</span>
+              </div>
+            `
+          )
+          .join('');
+
+        document.getElementById('explore-coffee-btn').addEventListener('click', () => {
+          activeCategory = 'Coffee Bar';
+          renderTabs();
+          renderMenuList();
+          document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Initial render
+        renderFavorites();
+        renderTabs();
+        renderMenuList();
+      })();
+    </script>
   </body>
 </html>
-
