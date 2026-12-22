@@ -73,3 +73,17 @@
   background-color: var(--color-line-strong);
   border-radius: 9999px;
 }
+
+@keyframes opening-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.animate-opening-flash {
+  animation: opening-flash 1.15s ease-in-out infinite;
+}

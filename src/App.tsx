@@ -5,12 +5,10 @@ import MenuSection from './components/MenuSection';
 import CoffeeHighlight from './components/CoffeeHighlight';
 import ResortHighlights from './components/ResortHighlights';
 import Footer from './components/Footer';
-import OpeningSoonModal from './components/OpeningSoonModal';
 import { MenuCategory, RESORT_INFO } from './data/resortData';
 
 export default function App() {
   const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const [openingSoonOpen, setOpeningSoonOpen] = useState(true);
   const [activeCategory, setActiveCategory] = useState<MenuCategory>('Best');
 
   const handleExploreCoffeeMenu = () => {
@@ -29,10 +27,13 @@ export default function App() {
             {/* Left Copy Column */}
             <div className="lg:col-span-5 flex flex-col justify-center">
               <p className="text-sm font-medium text-ruby mb-3">
-                Opening Soon · Benighat Rorang
+                <span className="inline-block animate-opening-flash font-semibold">
+                  Opening Soon
+                </span>{' '}
+                · Benighat Rorang
               </p>
               <h1 className="font-display text-[clamp(2.35rem,4.2vw,3.75rem)] font-semibold leading-[1.08] tracking-tight text-ink">
-                Best-price food and warm service by the valley
+                Best-price food and warm service by the Highway
               </h1>
               <p className="mt-5 text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl">
                 Ruby Resort is opening soon along the Prithvi Highway with freshly cooked Nepali Thali, steaming momos, sizzling sekuwa, and 24-hour coffee service.
@@ -94,13 +95,9 @@ export default function App() {
             </div>
             <div>
               <span className="block text-xs text-ink-subtle mb-1">Status</span>
-              <button
-                type="button"
-                onClick={() => setOpeningSoonOpen(true)}
-                className="text-sm font-medium text-ruby hover:underline cursor-pointer"
-              >
+              <span className="inline-block text-sm font-semibold text-ruby animate-opening-flash">
                 Opening Soon
-              </button>
+              </span>
             </div>
             <div>
               <span className="block text-xs text-ink-subtle mb-1">Call Directly</span>
@@ -129,12 +126,6 @@ export default function App() {
       </main>
 
       <Footer />
-
-      {/* Opening Soon Arrival Popup */}
-      <OpeningSoonModal
-        open={openingSoonOpen}
-        onClose={() => setOpeningSoonOpen(false)}
-      />
     </div>
   );
 }
