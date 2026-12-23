@@ -55,12 +55,21 @@
         font-family: var(--font-sans);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        scrollbar-color: var(--line-strong) var(--canvas);
+      }
+
+      ::selection {
+        background-color: var(--ruby);
+        color: #ffffff;
       }
 
       body {
         margin: 0;
         overflow-x: clip;
         background-color: var(--canvas);
+        background-image:
+          radial-gradient(circle at 10% 8%, rgba(158, 27, 50, 0.045), transparent 36%),
+          radial-gradient(circle at 92% 16%, rgba(33, 64, 52, 0.055), transparent 34%);
         color: var(--ink);
         line-height: 1.5;
       }
@@ -102,14 +111,26 @@
         width: 100%;
         max-width: 80rem;
         margin: 0 auto;
-        padding-left: 1.25rem;
+        padding-left: 2.35rem;
         padding-right: 1.25rem;
       }
 
       @media (min-width: 640px) {
         .container {
-          padding-left: 2rem;
+          padding-left: 3.35rem;
           padding-right: 2rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          padding-left: 4.25rem;
+        }
+      }
+
+      @media (min-width: 1440px) {
+        .container {
+          padding-left: 2rem;
         }
       }
 
@@ -148,48 +169,58 @@
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
-        border-radius: 0.375rem;
+        border-radius: 0.5rem;
         font-size: 0.875rem;
         font-weight: 500;
         white-space: nowrap;
         flex-shrink: 0;
         cursor: pointer;
         border: 1px solid transparent;
-        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease,
-          transform 150ms ease;
+        transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease,
+          box-shadow 180ms ease, transform 180ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
       }
 
       .btn:active {
-        transform: scale(0.99);
+        transform: translateY(0) scale(0.99);
       }
 
       .btn-ruby {
-        background-color: var(--ruby);
+        background: linear-gradient(135deg, #ad1f38 0%, var(--ruby) 55%, #841428 100%);
         color: #ffffff;
+        box-shadow: 0 6px 18px rgba(158, 27, 50, 0.24);
       }
 
       .btn-ruby:hover {
-        background-color: var(--ruby-hover);
+        background: linear-gradient(135deg, var(--ruby) 0%, var(--ruby-hover) 100%);
+        box-shadow: 0 10px 24px rgba(158, 27, 50, 0.34);
       }
 
       .btn-outline {
         background-color: var(--surface);
         border-color: var(--line-strong);
         color: var(--ink);
+        box-shadow: 0 2px 8px rgba(27, 36, 32, 0.05);
       }
 
       .btn-outline:hover {
         border-color: var(--ink);
         background-color: var(--surface-muted);
+        box-shadow: 0 6px 16px rgba(27, 36, 32, 0.1);
       }
 
       .btn-dark {
-        background-color: var(--ink);
+        background: linear-gradient(135deg, #27352f 0%, var(--ink) 100%);
         color: #ffffff;
+        box-shadow: 0 6px 18px rgba(27, 36, 32, 0.22);
       }
 
       .btn-dark:hover {
-        background-color: var(--pine);
+        background: linear-gradient(135deg, #2d5545 0%, var(--pine) 100%);
+        box-shadow: 0 10px 24px rgba(33, 64, 52, 0.3);
       }
 
       /* Header */
@@ -197,38 +228,74 @@
         position: sticky;
         top: 0;
         z-index: 40;
-        background-color: var(--canvas);
-        border-bottom: 1px solid rgba(228, 225, 218, 0.75);
-        transition: background-color 200ms ease, border-color 200ms ease;
+        background-color: rgba(250, 249, 247, 0.92);
+        border-top: 3px solid var(--ruby);
+        border-bottom: 1px solid rgba(228, 225, 218, 0.8);
+        backdrop-filter: blur(8px);
+        transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
       }
 
       .site-header.scrolled {
-        background-color: rgba(250, 249, 247, 0.95);
-        backdrop-filter: blur(10px);
-        border-bottom-color: var(--line);
+        background-color: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        border-bottom-color: var(--line-strong);
+        box-shadow: 0 8px 26px rgba(27, 36, 32, 0.08);
       }
 
       .header-inner {
-        height: 4rem;
+        height: 4.25rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 2rem;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .header-inner {
+          height: 4.5rem;
+          gap: 2rem;
+        }
       }
 
       .brand-wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
         font-family: var(--font-brand);
-        font-size: 1.5rem;
+        font-size: 1.45rem;
         font-weight: 400;
         letter-spacing: 0.02em;
         color: var(--ink);
         white-space: nowrap;
         flex-shrink: 0;
+        transition: color 180ms ease;
+      }
+
+      .brand-logo {
+        height: 2.75rem;
+        width: auto;
+        object-fit: contain;
+        flex-shrink: 0;
+        display: block;
+        transition: transform 200ms ease;
+      }
+
+      .brand-wordmark:hover {
+        color: var(--ruby);
+      }
+
+      .brand-wordmark:hover .brand-logo {
+        transform: scale(1.05);
       }
 
       @media (min-width: 640px) {
         .brand-wordmark {
+          gap: 0.75rem;
           font-size: 26px;
+        }
+
+        .brand-logo {
+          height: 3.15rem;
         }
       }
 
@@ -389,10 +456,23 @@
       }
 
       .eyebrow {
-        font-size: 0.875rem;
-        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
         color: var(--ruby);
         margin-bottom: 0.75rem;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 1.5rem;
+        height: 2px;
+        border-radius: 999px;
+        background-color: var(--ruby);
+        flex-shrink: 0;
       }
 
       .hero-title {
@@ -455,6 +535,221 @@
         object-fit: cover;
       }
 
+      /* Hero Photo Slideshow */
+      .hero-slider {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 280px;
+        overflow: hidden;
+        border-radius: 0.75rem;
+        background-color: var(--ink);
+        box-shadow: 0 22px 48px rgba(27, 36, 32, 0.16);
+      }
+
+      @media (min-width: 640px) {
+        .hero-slider {
+          min-height: 380px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-slider {
+          min-height: 440px;
+        }
+      }
+
+      .hero-slider-track {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-slider-track {
+          transition: none;
+        }
+      }
+
+      .hero-slide {
+        position: relative;
+        flex: 0 0 100%;
+        width: 100%;
+        height: 100%;
+        min-height: 280px;
+      }
+
+      @media (min-width: 640px) {
+        .hero-slide {
+          min-height: 380px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-slide {
+          min-height: 440px;
+        }
+      }
+
+      .hero-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero-slide-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(27, 36, 32, 0.78) 0%,
+          rgba(27, 36, 32, 0.18) 42%,
+          transparent 72%
+        );
+        pointer-events: none;
+      }
+
+      .hero-slide-caption-btn {
+        position: absolute;
+        left: 0.875rem;
+        bottom: 0.875rem;
+        right: 5.5rem;
+        max-width: 24rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.7rem 0.95rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background-color: rgba(27, 36, 32, 0.82);
+        backdrop-filter: blur(8px);
+        color: #ffffff;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+      }
+
+      .hero-slide-caption-btn:hover {
+        background-color: var(--ruby);
+        border-color: rgba(255, 255, 255, 0.55);
+        transform: translateY(-1px);
+      }
+
+      .hero-slide-caption-copy {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .hero-slide-caption-title {
+        font-family: var(--font-display);
+        font-size: 0.96rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #ffffff;
+      }
+
+      .hero-slide-caption-desc {
+        font-size: 0.74rem;
+        line-height: 1.3;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .hero-slide-caption-icon {
+        flex-shrink: 0;
+        opacity: 0.9;
+      }
+
+      @media (min-width: 640px) {
+        .hero-slide-caption-btn {
+          left: 1.25rem;
+          bottom: 1.25rem;
+          right: auto;
+          padding: 0.8rem 1.1rem;
+        }
+
+        .hero-slide-caption-title {
+          font-size: 1.05rem;
+        }
+
+        .hero-slide-caption-desc {
+          font-size: 0.8rem;
+        }
+      }
+
+      .hero-slide-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 3;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background-color: rgba(27, 36, 32, 0.58);
+        backdrop-filter: blur(6px);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+
+      .hero-slide-arrow:hover {
+        background-color: var(--ruby);
+        border-color: rgba(255, 255, 255, 0.6);
+      }
+
+      .hero-slide-arrow.prev {
+        left: 0.75rem;
+      }
+
+      .hero-slide-arrow.next {
+        right: 0.75rem;
+      }
+
+      .hero-slide-dots {
+        position: absolute;
+        right: 1rem;
+        bottom: 1.25rem;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .hero-slide-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        padding: 0;
+        border-radius: 9999px;
+        border: none;
+        background-color: rgba(255, 255, 255, 0.45);
+        cursor: pointer;
+        transition: width 220ms ease, background-color 180ms ease;
+      }
+
+      .hero-slide-dot:hover {
+        background-color: rgba(255, 255, 255, 0.8);
+      }
+
+      .hero-slide-dot.active {
+        width: 1.4rem;
+        background-color: #ffffff;
+      }
+
+      @media (min-width: 640px) {
+        .hero-slide-dots {
+          right: 1.25rem;
+          bottom: 1.75rem;
+        }
+      }
+
       .hero-fallback {
         display: none;
         width: 100%;
@@ -472,8 +767,12 @@
 
       .info-strip {
         margin-top: 2.5rem;
-        padding-top: 1.5rem;
-        border-top: 1px solid var(--line);
+        padding: 1.25rem 1.5rem;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--pine);
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 28px rgba(27, 36, 32, 0.06);
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 1.25rem 2rem;
@@ -482,20 +781,28 @@
       @media (min-width: 1024px) {
         .info-strip {
           margin-top: 3rem;
+          padding: 1.375rem 2rem;
           grid-template-columns: repeat(4, 1fr);
+        }
+
+        .info-strip > div + div {
+          padding-left: 1.5rem;
+          border-left: 1px solid var(--line);
         }
       }
 
       .info-label {
         display: block;
-        font-size: 0.75rem;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
         color: var(--ink-subtle);
         margin-bottom: 0.25rem;
       }
 
       .info-value {
-        font-size: 0.875rem;
-        font-weight: 500;
+        font-size: 0.9rem;
+        font-weight: 600;
         color: var(--ink);
       }
 
@@ -511,7 +818,7 @@
 
       .info-value.ruby {
         color: var(--ruby);
-        font-weight: 600;
+        font-weight: 700;
       }
 
       .inline-phone {
@@ -526,6 +833,14 @@
         padding-bottom: 5rem;
         border-top: 1px solid var(--line);
         scroll-margin-top: 4rem;
+      }
+
+      #menu.section {
+        background: linear-gradient(180deg, #f5f1e9 0%, var(--canvas) 22%, var(--canvas) 100%);
+      }
+
+      #why-us.section {
+        background: linear-gradient(180deg, var(--canvas) 0%, #f5f1e9 100%);
       }
 
       @media (min-width: 640px) {
@@ -603,16 +918,18 @@
       .fav-card {
         background-color: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 0.5rem;
+        border-radius: 0.75rem;
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        transition: border-color 200ms ease, transform 200ms ease;
+        box-shadow: 0 6px 20px rgba(27, 36, 32, 0.055);
+        transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
       }
 
       .fav-card:hover {
-        border-color: var(--line-strong);
-        transform: translateY(-2px);
+        border-color: var(--ruby);
+        transform: translateY(-5px);
+        box-shadow: 0 18px 36px rgba(27, 36, 32, 0.12);
       }
 
       .fav-img-wrap {
@@ -626,11 +943,11 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 300ms ease;
+        transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .fav-card:hover .fav-img-wrap img {
-        transform: scale(1.03);
+        transform: scale(1.07);
       }
 
       .img-fallback-box {
@@ -763,7 +1080,12 @@
         display: flex;
         flex-direction: column;
         gap: 1rem;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.75rem;
+        padding: 1.25rem;
+        border-radius: 0.75rem;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        box-shadow: 0 8px 24px rgba(27, 36, 32, 0.05);
       }
 
       .tabs-row {
@@ -795,8 +1117,8 @@
       .tab-btn {
         height: 2.5rem;
         padding: 0 1rem;
-        border-radius: 0.375rem;
-        border: none;
+        border-radius: 0.5rem;
+        border: 1px solid transparent;
         background-color: var(--surface-muted);
         color: var(--ink-muted);
         font-size: 0.85rem;
@@ -804,17 +1126,20 @@
         white-space: nowrap;
         flex-shrink: 0;
         cursor: pointer;
-        transition: background-color 150ms ease, color 150ms ease;
+        transition: background-color 180ms ease, color 180ms ease, transform 160ms ease,
+          box-shadow 180ms ease;
       }
 
       .tab-btn:hover {
         color: var(--ink);
-        background-color: #e8e4dc;
+        background-color: #e8e2d7;
+        transform: translateY(-1px);
       }
 
       .tab-btn.active {
-        background-color: var(--ink);
+        background: linear-gradient(135deg, #27352f 0%, var(--ink) 100%);
         color: #ffffff;
+        box-shadow: 0 6px 16px rgba(27, 36, 32, 0.22);
       }
 
       .filter-bar {
@@ -857,6 +1182,7 @@
       .search-input:focus {
         outline: none;
         border-color: var(--ruby);
+        box-shadow: 0 0 0 3px rgba(158, 27, 50, 0.12);
       }
 
       .search-clear {
@@ -879,43 +1205,47 @@
       .veg-btn {
         height: 2.5rem;
         padding: 0 1rem;
-        border-radius: 0.375rem;
+        border-radius: 0.5rem;
         border: 1px solid var(--line);
-        background-color: var(--surface);
+        background-color: var(--canvas);
         color: var(--ink-muted);
         font-size: 0.85rem;
         font-weight: 500;
         cursor: pointer;
         white-space: nowrap;
-        transition: all 150ms ease;
+        transition: all 180ms ease;
       }
 
       .veg-btn:hover {
         color: var(--ink);
         border-color: var(--line-strong);
+        background-color: var(--surface-muted);
       }
 
       .veg-btn.active {
-        background-color: var(--pine);
+        background: linear-gradient(135deg, #2d5545 0%, var(--pine) 100%);
         border-color: var(--pine);
         color: #ffffff;
+        box-shadow: 0 6px 14px rgba(33, 64, 52, 0.22);
       }
 
       .sort-select {
         height: 2.5rem;
         padding: 0 0.75rem;
-        border-radius: 0.375rem;
+        border-radius: 0.5rem;
         border: 1px solid var(--line);
-        background-color: var(--surface);
+        background-color: var(--canvas);
         color: var(--ink);
         font-size: 0.85rem;
         font-weight: 500;
         cursor: pointer;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
       }
 
       .sort-select:focus {
         outline: none;
         border-color: var(--ruby);
+        box-shadow: 0 0 0 3px rgba(158, 27, 50, 0.12);
       }
 
       .status-row {
@@ -945,7 +1275,7 @@
       .menu-grid {
         display: grid;
         grid-template-columns: 1fr;
-        border-top: 1px solid var(--line);
+        border-top: 1px solid var(--line-strong);
       }
 
       @media (min-width: 768px) {
@@ -956,12 +1286,20 @@
       }
 
       .menu-row {
-        padding: 1.5rem 0;
+        padding: 1.35rem 0.75rem;
+        margin: 0 -0.75rem;
         border-bottom: 1px solid var(--line);
+        border-radius: 0.5rem;
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
         gap: 1.5rem;
+        transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+      }
+
+      .menu-row:hover {
+        background-color: var(--surface);
+        box-shadow: inset 3px 0 0 var(--ruby), 0 8px 20px rgba(27, 36, 32, 0.05);
       }
 
       .menu-row-main {
@@ -993,6 +1331,10 @@
         flex-shrink: 0;
         padding-top: 0.125rem;
         text-align: right;
+      }
+
+      .menu-row-price .price-lg {
+        color: var(--ruby);
       }
 
       .empty-box {
@@ -1035,9 +1377,9 @@
 
       /* 24-Hour Coffee Bar Spotlight */
       .coffee-section {
-        background-color: var(--pine);
+        background: radial-gradient(circle at 88% 14%, #2f5b49 0%, var(--pine) 52%, #162b22 100%);
         color: #ffffff;
-        border-top: 1px solid var(--pine);
+        border-top: 3px solid var(--ruby);
       }
 
       .coffee-grid {
@@ -1077,13 +1419,19 @@
         border-radius: 0.75rem;
         overflow: hidden;
         background-color: var(--ink);
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
       }
 
       .coffee-frame img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .coffee-frame:hover img {
+        transform: scale(1.04);
       }
 
       .coffee-scrim {
@@ -1152,12 +1500,20 @@
       }
 
       .coffee-item {
-        padding: 0.875rem 0;
+        padding: 0.875rem 0.625rem;
+        margin: 0 -0.625rem;
+        border-radius: 0.375rem;
         border-bottom: 1px solid rgba(255, 255, 255, 0.16);
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 1rem;
+        transition: background-color 180ms ease, transform 180ms ease;
+      }
+
+      .coffee-item:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        transform: translateX(4px);
       }
 
       .coffee-item h3 {
@@ -1168,15 +1524,15 @@
 
       .coffee-item p {
         font-size: 0.72rem;
-        color: rgba(255, 255, 255, 0.62);
+        color: rgba(255, 255, 255, 0.68);
         margin-top: 0.125rem;
       }
 
       .coffee-price {
         font-family: var(--font-display);
-        font-size: 1.1rem;
+        font-size: 1.12rem;
         font-weight: 700;
-        color: #ffffff;
+        color: var(--blush);
         white-space: nowrap;
       }
 
@@ -1226,14 +1582,26 @@
       }
 
       .pillar {
-        padding-top: 1.25rem;
-        border-top: 1px solid var(--line-strong);
+        padding: 1.5rem;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--ruby);
+        border-radius: 0.75rem;
+        box-shadow: 0 6px 20px rgba(27, 36, 32, 0.05);
+        transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+      }
+
+      .pillar:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px rgba(27, 36, 32, 0.1);
+        border-top-color: var(--pine);
       }
 
       .pillar-num {
         display: block;
-        font-size: 0.75rem;
-        font-weight: 600;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
         color: var(--ruby);
         margin-bottom: 0.5rem;
       }
@@ -1295,19 +1663,42 @@
       }
 
       .note-card {
+        position: relative;
         margin: 0;
-        padding: 1.5rem;
-        border-radius: 0.5rem;
+        padding: 2rem 1.5rem 1.5rem;
+        border-radius: 0.75rem;
         background-color: var(--surface);
         border: 1px solid var(--line);
+        box-shadow: 0 8px 22px rgba(27, 36, 32, 0.05);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        overflow: hidden;
+        transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+      }
+
+      .note-card::before {
+        content: "\201C";
+        position: absolute;
+        top: -0.35rem;
+        right: 1rem;
+        font-family: var(--font-display);
+        font-size: 4.5rem;
+        line-height: 1;
+        color: rgba(158, 27, 50, 0.12);
+        pointer-events: none;
+      }
+
+      .note-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--line-strong);
+        box-shadow: 0 16px 34px rgba(27, 36, 32, 0.1);
       }
 
       .note-card p {
+        position: relative;
         font-size: 0.85rem;
-        line-height: 1.65;
+        line-height: 1.68;
         color: var(--ink);
       }
 
@@ -1319,7 +1710,7 @@
 
       .note-author {
         font-size: 0.875rem;
-        font-weight: 600;
+        font-weight: 700;
         color: var(--ink);
       }
 
@@ -1330,14 +1721,22 @@
       }
 
       .review-card {
-        margin-top: 2.5rem;
+        margin-top: 2.75rem;
         padding: 1.75rem;
-        border-radius: 0.75rem;
-        background-color: var(--surface);
+        border-radius: 0.875rem;
+        background: linear-gradient(135deg, #ffffff 0%, #fffaf2 100%);
         border: 1px solid var(--line);
+        border-left: 4px solid var(--amber);
+        box-shadow: 0 14px 34px rgba(27, 36, 32, 0.08);
         display: flex;
         flex-direction: column;
         gap: 1.5rem;
+        transition: transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      .review-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 42px rgba(27, 36, 32, 0.12);
       }
 
       @media (min-width: 640px) {
@@ -1394,8 +1793,9 @@
 
       /* Footer */
       .site-footer {
-        background-color: var(--ink);
+        background: linear-gradient(160deg, #131b18 0%, var(--ink) 56%, #1f2e28 100%);
         color: #ffffff;
+        border-top: 3px solid var(--ruby);
         scroll-margin-top: 4rem;
       }
 
@@ -1465,25 +1865,29 @@
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        height: 2.25rem;
-        padding: 0 0.875rem;
-        border-radius: 0.375rem;
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        height: 2.35rem;
+        padding: 0 0.95rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background-color: rgba(255, 255, 255, 0.04);
         font-size: 0.75rem;
         font-weight: 500;
-        color: rgba(255, 255, 255, 0.86);
-        transition: all 150ms ease;
+        color: rgba(255, 255, 255, 0.88);
+        transition: all 180ms ease;
       }
 
       .social-btn:hover {
         color: #ffffff;
-        border-color: rgba(255, 255, 255, 0.55);
-        background-color: rgba(255, 255, 255, 0.1);
+        border-color: var(--ruby);
+        background-color: var(--ruby);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(158, 27, 50, 0.28);
       }
 
       .footer-col-title {
         font-size: 0.875rem;
-        font-weight: 600;
+        font-weight: 700;
+        letter-spacing: 0.03em;
         color: #ffffff;
         margin-bottom: 1rem;
         font-family: var(--font-sans);
@@ -1505,7 +1909,8 @@
       .contact-item svg {
         flex-shrink: 0;
         margin-top: 0.15rem;
-        opacity: 0.55;
+        color: var(--blush);
+        opacity: 0.85;
       }
 
       .contact-item a:hover {
@@ -1524,8 +1929,14 @@
         color: rgba(255, 255, 255, 0.76);
       }
 
+      .explore-list a {
+        display: inline-block;
+        transition: color 160ms ease, transform 160ms ease;
+      }
+
       .explore-list a:hover {
         color: #ffffff;
+        transform: translateX(4px);
       }
 
       /* Opening Soon Popup Modal */
@@ -1705,14 +2116,101 @@
           animation: none;
         }
       }
+
+      /* Fixed Vertical Opening Soon Side Banner */
+      .vertical-opening-rail {
+        position: fixed;
+        left: 0;
+        top: calc(50% + 1.5rem);
+        transform: translateY(-50%);
+        z-index: 35;
+        pointer-events: none;
+        background-color: var(--ruby);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-left: none;
+        border-radius: 0 0.75rem 0.75rem 0;
+        box-shadow: 0 12px 28px rgba(27, 36, 32, 0.22);
+        padding: 1.1rem 0.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .vertical-opening-text {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-family: var(--font-brand);
+        font-size: 1.05rem;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      @media (min-width: 640px) {
+        .vertical-opening-rail {
+          padding: 1.4rem 0.42rem;
+        }
+
+        .vertical-opening-text {
+          font-size: 1.4rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .vertical-opening-rail {
+          padding: 1.6rem 0.5rem;
+        }
+
+        .vertical-opening-text {
+          font-size: 1.95rem;
+        }
+      }
+
+      @media (min-width: 1440px) {
+        .vertical-opening-rail {
+          padding: 1.85rem 0.6rem;
+        }
+
+        .vertical-opening-text {
+          font-size: clamp(2.1rem, 2.6vw, 2.75rem);
+        }
+      }
+
+      @media (max-height: 560px) {
+        .vertical-opening-rail {
+          padding: 0.85rem 0.35rem;
+        }
+
+        .vertical-opening-text {
+          font-size: 1.1rem;
+        }
+      }
     </style>
   </head>
   <body>
+    <!-- Fixed Vertical Opening Soon Rail -->
+    <aside class="vertical-opening-rail" aria-label="Opening Soon">
+      <div class="vertical-opening-text">
+        <span class="animate-opening-flash">Opening Soon</span>
+      </div>
+    </aside>
+
     <div id="top">
       <!-- Header -->
       <header class="site-header" id="site-header">
         <div class="container header-inner">
-          <a href="#top" class="brand-wordmark">Ruby Resort</a>
+          <a href="#top" class="brand-wordmark">
+            <img
+              src="./assets/aistudio/Ruby_resort_Logo_8c6b5520.png"
+              alt="Ruby Resort Logo"
+              class="brand-logo"
+              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='./public/assets/aistudio/Ruby_resort_Logo_8c6b5520.png';}else{this.style.display='none';}"
+            />
+            <span>Ruby Resort</span>
+          </a>
 
           <nav class="desktop-nav" aria-label="Primary navigation">
             <a href="#menu">Menu</a>
@@ -1788,15 +2286,148 @@
 
             <div class="hero-media">
               <div class="media-frame">
-                <img
-                  src="./src/assets/images/hero_ruby_resort_1797841070058.jpg"
-                  alt="Ruby Resort wooden dining terrace overlooking green hills and river valley in Benighat Rorang at golden hour"
-                  referrerpolicy="no-referrer"
-                  onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');"
-                />
-                <div class="hero-fallback">
-                  <span style="font-family: var(--font-brand); font-size: 2rem;">Ruby Resort</span>
-                  <span style="font-size: 0.875rem; opacity: 0.78; margin-top: 0.25rem;">Benighat Rorang · Opening Soon</span>
+                <div
+                  class="hero-slider"
+                  id="hero-slider"
+                  role="region"
+                  aria-roledescription="carousel"
+                  aria-label="Ruby Resort highlights slideshow"
+                >
+                  <div class="hero-slider-track" id="hero-slider-track">
+                    <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Highway Terrace">
+                      <img
+                        src="./src/assets/images/hero_ruby_resort_1797841070058.jpg"
+                        alt="Ruby Resort wooden dining terrace overlooking green hills and river valley in Benighat Rorang at golden hour"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');"
+                      />
+                      <div class="hero-fallback">
+                        <span style="font-family: var(--font-brand); font-size: 2rem;">Ruby Resort</span>
+                        <span style="font-size: 0.875rem; opacity: 0.78; margin-top: 0.25rem;">Benighat Rorang · Opening Soon</span>
+                      </div>
+                      <div class="hero-slide-scrim" aria-hidden="true"></div>
+                      <button type="button" class="hero-slide-caption-btn" data-target="why-us">
+                        <span class="hero-slide-caption-copy">
+                          <span class="hero-slide-caption-title">Highway Terrace</span>
+                          <span class="hero-slide-caption-desc">Scenic dining stop on Prithvi Highway</span>
+                        </span>
+                        <svg class="hero-slide-caption-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 5: 24-Hr Coffee Shop">
+                      <img
+                        src="./src/assets/images/coffee_himalayan_bar_1797844272851.jpg"
+                        alt="Warm coffee bar at Ruby Resort serving fresh espresso, cappuccino, and iced coffee"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');"
+                      />
+                      <div class="hero-fallback">
+                        <span style="font-family: var(--font-brand); font-size: 2rem;">Coffee Shop</span>
+                        <span style="font-size: 0.875rem; opacity: 0.78; margin-top: 0.25rem;">Open 24 Hours Daily</span>
+                      </div>
+                      <div class="hero-slide-scrim" aria-hidden="true"></div>
+                      <button type="button" class="hero-slide-caption-btn" data-target="coffee">
+                        <span class="hero-slide-caption-copy">
+                          <span class="hero-slide-caption-title">24-Hr Coffee Shop</span>
+                          <span class="hero-slide-caption-desc">Freshly brewed hot &amp; iced coffees</span>
+                        </span>
+                        <svg class="hero-slide-caption-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Nepali Food">
+                      <img
+                        src="./src/assets/images/food_nepali_thali_1797841070430.jpg"
+                        alt="Traditional Nepali Thali set served fresh in brass plates at Ruby Resort"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');"
+                      />
+                      <div class="hero-fallback">
+                        <span style="font-family: var(--font-brand); font-size: 2rem;">Nepali Food</span>
+                        <span style="font-size: 0.875rem; opacity: 0.78; margin-top: 0.25rem;">Fresh Thali &amp; Curries</span>
+                      </div>
+                      <div class="hero-slide-scrim" aria-hidden="true"></div>
+                      <button type="button" class="hero-slide-caption-btn" data-target="menu" data-category="Nepali Thali">
+                        <span class="hero-slide-caption-copy">
+                          <span class="hero-slide-caption-title">Fresh Nepali Food</span>
+                          <span class="hero-slide-caption-desc">Hearty Thali meals at honest prices</span>
+                        </span>
+                        <svg class="hero-slide-caption-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Momo & Snacks">
+                      <img
+                        src="./src/assets/images/food_momo_platter_1797841070407.jpg"
+                        alt="Steaming platter of hand-folded Nepali momos with house tomato achar"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');"
+                      />
+                      <div class="hero-fallback">
+                        <span style="font-family: var(--font-brand); font-size: 2rem;">Momo &amp; Snacks</span>
+                        <span style="font-size: 0.875rem; opacity: 0.78; margin-top: 0.25rem;">Quick Highway Bites</span>
+                      </div>
+                      <div class="hero-slide-scrim" aria-hidden="true"></div>
+                      <button type="button" class="hero-slide-caption-btn" data-target="menu" data-category="Momo &amp; Snacks">
+                        <span class="hero-slide-caption-copy">
+                          <span class="hero-slide-caption-title">Hot Momo &amp; Snacks</span>
+                          <span class="hero-slide-caption-desc">Steaming plates &amp; quick highway bites</span>
+                        </span>
+                        <svg class="hero-slide-caption-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Warm Service">
+                      <img
+                        src="./src/assets/images/service_warm_hospitality_1798008211039.jpg"
+                        alt="Smiling Ruby Resort staff serving fresh coffee and Nepali snacks to guests on a sunlit terrace"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');"
+                      />
+                      <div class="hero-fallback">
+                        <span style="font-family: var(--font-brand); font-size: 2rem;">Warm Service</span>
+                        <span style="font-size: 0.875rem; opacity: 0.78; margin-top: 0.25rem;">Friendly Highway Hospitality</span>
+                      </div>
+                      <div class="hero-slide-scrim" aria-hidden="true"></div>
+                      <button type="button" class="hero-slide-caption-btn" data-target="why-us">
+                        <span class="hero-slide-caption-copy">
+                          <span class="hero-slide-caption-title">Warm Service</span>
+                          <span class="hero-slide-caption-desc">Friendly care for every highway guest</span>
+                        </span>
+                        <svg class="hero-slide-caption-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button type="button" class="hero-slide-arrow prev" id="hero-slide-prev" aria-label="Previous photo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button type="button" class="hero-slide-arrow next" id="hero-slide-next" aria-label="Next photo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+
+                  <div class="hero-slide-dots" id="hero-slide-dots" aria-label="Choose photo slide">
+                    <button type="button" class="hero-slide-dot active" data-slide="0" aria-label="Show photo 1: Highway Terrace" aria-current="true"></button>
+                    <button type="button" class="hero-slide-dot" data-slide="1" aria-label="Show photo 2: 24-Hr Coffee Shop"></button>
+                    <button type="button" class="hero-slide-dot" data-slide="2" aria-label="Show photo 3: Fresh Nepali Food"></button>
+                    <button type="button" class="hero-slide-dot" data-slide="3" aria-label="Show photo 4: Hot Momo and Snacks"></button>
+                    <button type="button" class="hero-slide-dot" data-slide="4" aria-label="Show photo 5: Warm Service"></button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -3093,6 +3724,116 @@
         renderFavorites();
         renderTabs();
         renderMenuList();
+
+        // Hero Photo Slideshow
+        const heroSlider = document.getElementById('hero-slider');
+        const heroTrack = document.getElementById('hero-slider-track');
+        const heroPrev = document.getElementById('hero-slide-prev');
+        const heroNext = document.getElementById('hero-slide-next');
+        const heroDots = Array.from(document.querySelectorAll('#hero-slide-dots .hero-slide-dot'));
+        const heroCaptionBtns = Array.from(document.querySelectorAll('.hero-slide-caption-btn'));
+        const totalSlides = heroDots.length;
+        let currentSlide = 0;
+        let slideTimer = null;
+        let touchStartX = 0;
+
+        function goToSlide(index) {
+          if (!heroTrack || totalSlides === 0) return;
+          currentSlide = (index + totalSlides) % totalSlides;
+          heroTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+          heroDots.forEach((dot, i) => {
+            const isActive = i === currentSlide;
+            dot.classList.toggle('active', isActive);
+            if (isActive) {
+              dot.setAttribute('aria-current', 'true');
+            } else {
+              dot.removeAttribute('aria-current');
+            }
+          });
+        }
+
+        function stopAutoSlide() {
+          if (slideTimer) {
+            clearInterval(slideTimer);
+            slideTimer = null;
+          }
+        }
+
+        function startAutoSlide() {
+          stopAutoSlide();
+          const prefersReduced =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (prefersReduced || totalSlides <= 1) return;
+          slideTimer = setInterval(() => {
+            goToSlide(currentSlide + 1);
+          }, 4500);
+        }
+
+        if (heroSlider && heroTrack && totalSlides > 0) {
+          if (heroPrev) {
+            heroPrev.addEventListener('click', () => {
+              goToSlide(currentSlide - 1);
+              startAutoSlide();
+            });
+          }
+          if (heroNext) {
+            heroNext.addEventListener('click', () => {
+              goToSlide(currentSlide + 1);
+              startAutoSlide();
+            });
+          }
+          heroDots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+              const targetIndex = parseInt(dot.getAttribute('data-slide'), 10);
+              if (!Number.isNaN(targetIndex)) {
+                goToSlide(targetIndex);
+                startAutoSlide();
+              }
+            });
+          });
+          heroCaptionBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const targetId = btn.getAttribute('data-target');
+              const cat = btn.getAttribute('data-category');
+              if (cat && MENU_CATEGORIES.includes(cat)) {
+                activeCategory = cat;
+                renderTabs();
+                renderMenuList();
+              }
+              const targetEl = targetId ? document.getElementById(targetId) : null;
+              if (targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth' });
+              }
+            });
+          });
+          heroSlider.addEventListener('mouseenter', stopAutoSlide);
+          heroSlider.addEventListener('mouseleave', startAutoSlide);
+          heroSlider.addEventListener('focusin', stopAutoSlide);
+          heroSlider.addEventListener('focusout', startAutoSlide);
+          heroSlider.addEventListener(
+            'touchstart',
+            (e) => {
+              if (e.touches && e.touches.length > 0) {
+                touchStartX = e.touches[0].clientX;
+              }
+            },
+            { passive: true }
+          );
+          heroSlider.addEventListener(
+            'touchend',
+            (e) => {
+              if (e.changedTouches && e.changedTouches.length > 0) {
+                const deltaX = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(deltaX) > 40) {
+                  goToSlide(deltaX < 0 ? currentSlide + 1 : currentSlide - 1);
+                  startAutoSlide();
+                }
+              }
+            },
+            { passive: true }
+          );
+          startAutoSlide();
+        }
 
         // Opening Soon Popup
         const openingModal = document.getElementById('opening-modal');
